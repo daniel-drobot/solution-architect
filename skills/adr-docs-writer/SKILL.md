@@ -71,12 +71,12 @@ Under what conditions should we reconsider this decision?
 
 ## Status
 
-| Status | Use when |
-|---|---|
-| Proposed | The decision is still open, or it is unclear whether it has been made |
-| Accepted | The user says the decision has been made or approved |
-| Rejected | The user says the proposal was turned down |
-| Superseded | An accepted ADR has replaced this one |
+| Status     | Use when                                                              |
+| ---------- | --------------------------------------------------------------------- |
+| Proposed   | The decision is still open, or it is unclear whether it has been made |
+| Accepted   | The user says the decision has been made or approved                  |
+| Rejected   | The user says the proposal was turned down                            |
+| Superseded | An accepted ADR has replaced this one                                 |
 
 The agent **MUST NOT** set `Accepted` or `Rejected` on its own judgment.
 
