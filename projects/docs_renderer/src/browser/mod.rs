@@ -1,14 +1,15 @@
 mod activity;
 mod locate;
 mod page;
+mod process;
 
-use std::ffi::OsStr;
 use std::path::Path;
 use std::time::Duration;
 
 use anyhow::{Context, Result};
-use headless_chrome::LaunchOptions;
 use url::Url;
+
+use process::BrowserProcess;
 
 pub use page::{ImageFormat, LoadedPage, PdfLayout};
 
@@ -38,24 +39,42 @@ pub struct PageRequest<'a> {
     pub script: Option<&'a str>,
 }
 
+#[derive(Debug)]
+pub struct LaunchRequest<'a> {
+    pub executable: Option<&'a Path>,
+    pub sandbox: bool,
+    pub timeout: Duration,
+}
+
 pub struct Browser {
     inner: headless_chrome::Browser,
+    _process: BrowserProcess,
     timeout: Duration,
 }
 
 impl Browser {
-    pub fn launch(executable: Option<&Path>, timeout: Duration) -> Result<Self> {
-        let executable = locate::executable(executable)?;
-        let options = LaunchOptions::default_builder()
-            .path(Some(executable.clone()))
-            .args(vec![OsStr::new("--hide-scrollbars")])
-            .idle_browser_timeout(timeout + PROTOCOL_GRACE_PERIOD)
-            .build()
-            .context("invalid browser launch options")?;
-        let inner = headless_chrome::Browser::new(options)
-            .with_context(|| format!("cannot start the browser at {}", executable.display()))?;
+    pub fn launch(request: &LaunchRequest) -> Result<Self> {
+        let executable = locate::executable(request.executable)?;
+        let (process, address) =
+            BrowserProcess::start(&executable, request.sandbox).with_context(|| {
+                let hint = if cfg!(target_os = "linux") && request.sandbox {
+                    " (in a container or as root, add --no-sandbox)"
+                } else {
+                    ""
+                };
+                format!("cannot start the browser at {}{hint}", executable.display())
+            })?;
+        let inner = headless_chrome::Browser::connect_with_timeout(
+            address,
+            request.timeout + PROTOCOL_GRACE_PERIOD,
+        )
+        .context("cannot connect to the browser")?;
 
-        Ok(Self { inner, timeout })
+        Ok(Self {
+            inner,
+            _process: process,
+            timeout: request.timeout,
+        })
     }
 
     pub fn open(&self, request: &PageRequest) -> Result<LoadedPage> {

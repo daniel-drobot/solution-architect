@@ -1,8 +1,10 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
+use anyhow::Result;
 use clap::{Args, Parser, Subcommand};
 
+use crate::browser::{Browser, LaunchRequest};
 use crate::commands::html::HtmlArgs;
 use crate::commands::md::MdArgs;
 
@@ -32,7 +34,7 @@ pub struct BrowserArgs {
         value_name = "PATH",
         help = "Chromium-based browser executable [default: auto-detected]"
     )]
-    pub browser: Option<PathBuf>,
+    browser: Option<PathBuf>,
 
     #[arg(
         long,
@@ -42,10 +44,20 @@ pub struct BrowserArgs {
         help = "How long to wait for the page and its remote assets"
     )]
     timeout: u64,
+
+    #[arg(
+        long,
+        help = "Run the browser without its sandbox, for containers and root users; only for trusted pages"
+    )]
+    no_sandbox: bool,
 }
 
 impl BrowserArgs {
-    pub fn timeout(&self) -> Duration {
-        Duration::from_secs(self.timeout)
+    pub fn launch(&self) -> Result<Browser> {
+        Browser::launch(&LaunchRequest {
+            executable: self.browser.as_deref(),
+            sandbox: !self.no_sandbox,
+            timeout: Duration::from_secs(self.timeout),
+        })
     }
 }

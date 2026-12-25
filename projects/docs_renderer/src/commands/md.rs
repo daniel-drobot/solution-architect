@@ -8,7 +8,7 @@ use tempfile::NamedTempFile;
 use url::Url;
 
 use super::report_problems;
-use crate::browser::{Browser, PageRequest, PdfLayout, Viewport};
+use crate::browser::{PageRequest, PdfLayout, Viewport};
 use crate::cli::BrowserArgs;
 use crate::design::DesignSystem;
 use crate::markdown::{self, Layout};
@@ -84,7 +84,7 @@ pub fn run(args: &MdArgs) -> Result<PathBuf> {
     )?;
     let (_file, url) = write_temporary_page(&html)?;
 
-    let browser = Browser::launch(args.browser.browser.as_deref(), args.browser.timeout())?;
+    let browser = args.browser.launch()?;
     let page = browser.open(&PageRequest {
         url: &url,
         viewport: Viewport::default(),

@@ -5,7 +5,7 @@ use clap::{Args, ValueEnum};
 use url::Url;
 
 use super::report_problems;
-use crate::browser::{Browser, ImageFormat, PageRequest, PdfLayout, Viewport};
+use crate::browser::{ImageFormat, PageRequest, PdfLayout, Viewport};
 use crate::cli::BrowserArgs;
 use crate::design::{DesignSystem, page_script};
 use crate::output::{self, OutputFormat};
@@ -114,7 +114,7 @@ pub fn run(args: &HtmlArgs) -> Result<PathBuf> {
         .transpose()?
         .map(|design| page_script(&design));
 
-    let browser = Browser::launch(args.browser.browser.as_deref(), args.browser.timeout())?;
+    let browser = args.browser.launch()?;
     let page = browser.open(&PageRequest {
         url: &url,
         viewport: Viewport {

@@ -8,39 +8,66 @@ use anyhow::{Context, Result, bail};
 use crate::{process, workspace};
 
 const PACKAGE: &str = "docs_renderer";
+const BIN_DIR: &str = "skills/docs-renderer/bin";
 const MACOS_TARGETS: [&str; 2] = ["aarch64-apple-darwin", "x86_64-apple-darwin"];
-const WINDOWS_TARGET: &str = "x86_64-pc-windows-gnu";
 const MACOS_BINARY: &str = "docs_renderer-macos";
-const WINDOWS_BINARY: &str = "docs_renderer-windows.exe";
+
+struct CrossBuild {
+    target: &'static str,
+    artifact: &'static str,
+    binary: &'static str,
+}
+
+const CROSS_BUILDS: [CrossBuild; 3] = [
+    CrossBuild {
+        target: "x86_64-pc-windows-gnu",
+        artifact: "docs_renderer.exe",
+        binary: "docs_renderer-windows.exe",
+    },
+    CrossBuild {
+        target: "x86_64-unknown-linux-musl",
+        artifact: PACKAGE,
+        binary: "docs_renderer-linux-x86_64",
+    },
+    CrossBuild {
+        target: "aarch64-unknown-linux-musl",
+        artifact: PACKAGE,
+        binary: "docs_renderer-linux-arm64",
+    },
+];
 
 pub fn run() -> Result<()> {
     check_requirements()?;
 
     let root = workspace::root();
     let target_dir = root.join("target");
-    let macos_builds = MACOS_TARGETS.map(|target| release_binary(&target_dir, target, PACKAGE));
-    let windows_build = release_binary(&target_dir, WINDOWS_TARGET, &format!("{PACKAGE}.exe"));
-
     build("build", &MACOS_TARGETS, &root, &target_dir)?;
-    build("zigbuild", &[WINDOWS_TARGET], &root, &target_dir)?;
+    build(
+        "zigbuild",
+        &CROSS_BUILDS.map(|build| build.target),
+        &root,
+        &target_dir,
+    )?;
 
-    let bin_dir = root.join("skills/docs-renderer/bin");
+    let bin_dir = root.join(BIN_DIR);
     fs::create_dir_all(&bin_dir).with_context(|| format!("cannot create {}", bin_dir.display()))?;
-    let macos_binary = replaceable(bin_dir.join(MACOS_BINARY))?;
-    let windows_binary = replaceable(bin_dir.join(WINDOWS_BINARY))?;
 
+    let macos_binary = replaceable(bin_dir.join(MACOS_BINARY))?;
     process::run(
         Command::new("lipo")
             .arg("-create")
-            .args(&macos_builds)
+            .args(MACOS_TARGETS.map(|target| release_artifact(&target_dir, target, PACKAGE)))
             .arg("-output")
             .arg(&macos_binary),
     )?;
-    fs::copy(&windows_build, &windows_binary)
-        .with_context(|| format!("cannot copy {}", windows_build.display()))?;
+    println!("{BIN_DIR}/{MACOS_BINARY}");
 
-    for binary in [MACOS_BINARY, WINDOWS_BINARY] {
-        println!("skills/docs-renderer/bin/{binary}");
+    for build in CROSS_BUILDS {
+        let artifact = release_artifact(&target_dir, build.target, build.artifact);
+        let binary = replaceable(bin_dir.join(build.binary))?;
+        fs::copy(&artifact, &binary)
+            .with_context(|| format!("cannot copy {}", artifact.display()))?;
+        println!("{BIN_DIR}/{}", build.binary);
     }
     Ok(())
 }
@@ -70,7 +97,7 @@ fn build(subcommand: &str, targets: &[&str], root: &Path, target_dir: &Path) -> 
     process::run(&mut command).with_context(|| format!("cannot build for {}", targets.join(", ")))
 }
 
-fn release_binary(target_dir: &Path, target: &str, file_name: &str) -> PathBuf {
+fn release_artifact(target_dir: &Path, target: &str, file_name: &str) -> PathBuf {
     target_dir.join(target).join("release").join(file_name)
 }
 

@@ -30,8 +30,10 @@ The binaries are in this skill's `bin` folder:
 
 - macOS: `bin/docs_renderer-macos`
 - Windows (x86-64): `bin/docs_renderer-windows.exe`
+- Linux (x86-64): `bin/docs_renderer-linux-x86_64`
+- Linux (ARM64): `bin/docs_renderer-linux-arm64`
 
-There is no Linux binary. On Linux, the tool has to be built from its source, the `docs_renderer` crate.
+On Linux, `uname -m` prints `x86_64` or `aarch64` (ARM64). The Linux binaries need no system libraries, so they do not depend on the distribution. The examples below use the macOS name; replace it with the one for the current system.
 
 ```bash
 docs_renderer-macos html diagram.html -o diagram.png --width 1600 --height 860
@@ -53,8 +55,15 @@ The output extension picks the format: `.png`, `.jpg`, `.jpeg`, or `.pdf`. Markd
 | `--layout`         | `md`    | `document` | `document` is A4 with page numbers; `slides` is 16:9 with a new slide at each `---` |
 | `--timeout`        | both    | `30`       | Seconds to wait for the page                                                        |
 | `--browser PATH`   | both    | detected   | Chromium-based browser to use                                                       |
+| `--no-sandbox`     | both    | off        | Run the browser without its sandbox (see below)                                     |
 
 The tool needs Chrome, Chromium, Edge, or a Playwright Chromium. If it finds none, the agent **MUST** ask the user before installing one.
+
+### Linux containers and CI
+
+Browsers refuse to start as root, and most containers block the browser's sandbox. The tool then stops with `add --no-sandbox`. That option removes the protection between the page and the machine, so the agent **MUST** use it only in a container or CI job, and only for pages it wrote or the user trusts. On a normal Linux desktop, fix the sandbox instead; on Debian, that is the `chromium-sandbox` package.
+
+Slim images have few fonts. Link a web font in HTML, or pass a DESIGN.md for Markdown. Emoji and Chinese, Japanese, or Korean text need a web font or a system font package that covers them.
 
 ## DESIGN.md
 
@@ -92,11 +101,12 @@ After every render, the agent **MUST**:
 2. Open the image and look at it. For a PDF, look at its pages; if they cannot be viewed, render the same HTML to PNG instead.
 3. Fix overlapping or cut-off text, labels on borders, arrows that cross boxes, missing icons, and empty or overflowing pages, then render again.
 
-| Symptom                                | Cause and fix                                                                                               |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `could not load … (HTTP 404)`          | The icon name or version was guessed. Look it up as described in [references/icons.md](references/icons.md) |
-| Icon font shows words or empty squares | The stylesheet did not load, or the class prefix is wrong for that set                                      |
-| `still changing or loading after …`    | A request hangs or the page never stops changing. Remove the cause, or raise `--timeout`                    |
-| Extra blank slide at the end           | The last slide still has `break-after: page`, or a slide is taller than the page                            |
-| Image has empty space at the bottom    | `--height` is larger than the content                                                                       |
-| `over the browser's limit`             | Lower `--scale`, or render to PDF                                                                           |
+| Symptom                                       | Cause and fix                                                                                               |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `could not load … (HTTP 404)`                 | The icon name or version was guessed. Look it up as described in [references/icons.md](references/icons.md) |
+| `cannot start the browser … add --no-sandbox` | The browser runs as root or in a container. See [Linux containers and CI](#linux-containers-and-ci)         |
+| Icon font shows words or empty squares        | The stylesheet did not load, or the class prefix is wrong for that set                                      |
+| `still changing or loading after …`           | A request hangs or the page never stops changing. Remove the cause, or raise `--timeout`                    |
+| Extra blank slide at the end                  | The last slide still has `break-after: page`, or a slide is taller than the page                            |
+| Image has empty space at the bottom           | `--height` is larger than the content                                                                       |
+| `over the browser's limit`                    | Lower `--scale`, or render to PDF                                                                           |

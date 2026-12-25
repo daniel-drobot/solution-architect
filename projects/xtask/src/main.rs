@@ -17,7 +17,7 @@ struct Cli {
 enum Task {
     #[command(
         name = "build:docs_renderer:skill",
-        about = "Build docs_renderer for macOS and Windows into skills/docs-renderer/bin"
+        about = "Build docs_renderer for macOS, Windows and Linux into skills/docs-renderer/bin"
     )]
     BuildDocsRendererSkill,
 }
