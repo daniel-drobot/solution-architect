@@ -1,0 +1,64 @@
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+html {
+  font-size: 26px;
+  line-height: 1.5;
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 719px;
+  padding: 56px 88px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.slide + .slide {
+  break-before: page;
+}
+
+.slide > :last-child {
+  margin-bottom: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: 68px;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 46px;
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+.slide > p:has(> img:only-child) {
+  text-align: center;
+}
+
+img {
+  max-height: 480px;
+  object-fit: contain;
+}
+
+pre {
+  font-size: 0.8em;
+}
