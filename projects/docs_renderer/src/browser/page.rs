@@ -1,5 +1,6 @@
 use std::sync::Arc;
-use std::time::Duration;
+use std::thread;
+use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, bail};
 use base64::Engine;
@@ -11,11 +12,15 @@ use headless_chrome::protocol::cdp::Page::{
     Viewport as Clip,
 };
 use serde::Deserialize;
+use serde_json::Value;
 
+use super::activity::PageActivity;
 use super::{PageRequest, Viewport};
 
-const TRACK_FAILURES_SCRIPT: &str = include_str!("scripts/track_failures.js");
-const SETTLE_SCRIPT: &str = include_str!("scripts/settle.js");
+const INSPECT_PAGE_SCRIPT: &str = include_str!("scripts/inspect_page.js");
+const FINISH_ANIMATIONS_SCRIPT: &str = include_str!("scripts/finish_animations.js");
+const POLL_INTERVAL: Duration = Duration::from_millis(100);
+const QUIET_PERIOD: Duration = Duration::from_millis(500);
 const CSS_PIXELS_PER_INCH: f64 = 96.0;
 const MAX_IMAGE_SIDE: f64 = 16384.0;
 
@@ -32,18 +37,20 @@ pub enum PdfLayout {
     SinglePage,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 struct PageState {
-    settled: bool,
+    loaded: bool,
+    elements: u32,
+    style_sheets: u32,
     width: f64,
     height: f64,
-    failed_resources: Vec<String>,
 }
 
 pub struct LoadedPage {
     tab: Arc<Tab>,
     viewport: Viewport,
+    activity: PageActivity,
     state: PageState,
 }
 
@@ -51,10 +58,7 @@ impl LoadedPage {
     pub(super) fn load(tab: Arc<Tab>, request: &PageRequest, timeout: Duration) -> Result<Self> {
         tab.set_default_timeout(timeout);
         set_viewport(&tab, request.viewport)?;
-        for script in [Some(TRACK_FAILURES_SCRIPT), request.script]
-            .into_iter()
-            .flatten()
-        {
+        if let Some(script) = request.script {
             tab.call_method(AddScriptToEvaluateOnNewDocument {
                 source: script.to_owned(),
                 world_name: None,
@@ -63,6 +67,7 @@ impl LoadedPage {
             })
             .context("cannot prepare the page")?;
         }
+        let activity = PageActivity::watch(&tab)?;
 
         tab.navigate_to(request.url.as_str())
             .and_then(|tab| tab.wait_until_navigated())
@@ -73,17 +78,18 @@ impl LoadedPage {
                     timeout.as_secs()
                 )
             })?;
-        let state = settle(&tab, timeout)?;
+        let state = settle(&tab, &activity, timeout)?;
 
         Ok(Self {
             tab,
             viewport: request.viewport,
+            activity,
             state,
         })
     }
 
-    pub fn failed_resources(&self) -> &[String] {
-        &self.state.failed_resources
+    pub fn problems(&self) -> Vec<String> {
+        self.activity.problems()
     }
 
     pub fn screenshot(&self, format: ImageFormat) -> Result<Vec<u8>> {
@@ -185,29 +191,55 @@ fn set_viewport(tab: &Tab, viewport: Viewport) -> Result<()> {
     Ok(())
 }
 
-fn settle(tab: &Tab, timeout: Duration) -> Result<PageState> {
-    let expression = format!(
-        "(() => {{\n{SETTLE_SCRIPT}\nreturn settlePage({});\n}})()",
-        timeout.as_millis()
-    );
-    let value = tab
-        .evaluate(&expression, true)
-        .context("cannot inspect the page")?
-        .value;
-    let state: PageState = value
-        .as_ref()
-        .and_then(|value| value.as_str())
-        .context("the page could not be inspected")
-        .and_then(|json| serde_json::from_str(json).context("unexpected page state"))?;
+fn settle(tab: &Tab, activity: &PageActivity, timeout: Duration) -> Result<PageState> {
+    let deadline = Instant::now() + timeout;
+    let mut previous = inspect(tab)?;
+    let mut quiet_since = Instant::now();
 
-    if !state.settled {
-        bail!(
-            "the page was still loading fonts, images or styles after {} seconds: \
-             check its links or raise --timeout",
-            timeout.as_secs()
-        );
+    while quiet_since.elapsed() < QUIET_PERIOD {
+        if Instant::now() > deadline {
+            bail!(
+                "the page was still changing or loading after {} seconds: \
+                 fix it or raise --timeout{}",
+                timeout.as_secs(),
+                describe_pending(&activity.pending())
+            );
+        }
+        thread::sleep(POLL_INTERVAL);
+
+        let current = inspect(tab)?;
+        if !current.loaded || current != previous || !activity.pending().is_empty() {
+            quiet_since = Instant::now();
+        }
+        previous = current;
     }
-    Ok(state)
+
+    call_script(tab, FINISH_ANIMATIONS_SCRIPT, "finishAnimations")?;
+    inspect(tab)
+}
+
+fn describe_pending(urls: &[String]) -> String {
+    if urls.is_empty() {
+        String::new()
+    } else {
+        format!(" (waiting for {})", urls.join(", "))
+    }
+}
+
+fn inspect(tab: &Tab) -> Result<PageState> {
+    call_script(tab, INSPECT_PAGE_SCRIPT, "inspectPage")?
+        .as_ref()
+        .and_then(Value::as_str)
+        .context("the page could not be inspected")
+        .and_then(|json| serde_json::from_str(json).context("unexpected page state"))
+}
+
+fn call_script(tab: &Tab, script: &str, function: &str) -> Result<Option<Value>> {
+    let expression = format!("(() => {{\n{script}\nreturn {function}();\n}})()");
+    let result = tab
+        .evaluate(&expression, false)
+        .context("cannot run a script in the page")?;
+    Ok(result.value)
 }
 
 fn decode(data: &str) -> Result<Vec<u8>> {

@@ -4,7 +4,7 @@ use anyhow::{Context, Result};
 use clap::{Args, ValueEnum};
 use url::Url;
 
-use super::report_failed_resources;
+use super::report_problems;
 use crate::browser::{Browser, ImageFormat, PageRequest, PdfLayout, Viewport};
 use crate::cli::BrowserArgs;
 use crate::design::{DesignSystem, page_script};
@@ -124,7 +124,7 @@ pub fn run(args: &HtmlArgs) -> Result<PathBuf> {
         },
         script: script.as_deref(),
     })?;
-    report_failed_resources(page.failed_resources());
+    report_problems(&page.problems());
 
     let bytes = match format {
         OutputFormat::Png => page.screenshot(ImageFormat::Png)?,

@@ -1,3 +1,4 @@
+mod activity;
 mod locate;
 mod page;
 

@@ -7,7 +7,7 @@ use clap::{Args, ValueEnum};
 use tempfile::NamedTempFile;
 use url::Url;
 
-use super::report_failed_resources;
+use super::report_problems;
 use crate::browser::{Browser, PageRequest, PdfLayout, Viewport};
 use crate::cli::BrowserArgs;
 use crate::design::DesignSystem;
@@ -90,7 +90,7 @@ pub fn run(args: &MdArgs) -> Result<PathBuf> {
         viewport: Viewport::default(),
         script: None,
     })?;
-    report_failed_resources(page.failed_resources());
+    report_problems(&page.problems());
     output::write(&output, &page.pdf(PdfLayout::A4)?)?;
 
     Ok(output)
