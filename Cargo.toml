@@ -8,6 +8,13 @@ edition = "2024"
 rust-version = "1.100"
 publish = false
 
+[workspace.dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+
+[profile.release]
+strip = true
+
 [workspace.lints.rust]
 unsafe_code = "forbid"
 
