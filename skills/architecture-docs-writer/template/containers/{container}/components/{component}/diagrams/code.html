@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code · {Component name}</title>
+    <style>
+      body {
+        margin: 4vw auto;
+        max-width: 1360px;
+        background: #edf2f6;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      button {
+        background: #124668;
+        color: white;
+        font: bold 16px Arial;
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1360"
+      height="456"
+      viewBox="0 0 1360 456"
+      role="img"
+      aria-labelledby="title"
+    >
+      <title id="title">Code for {Component name}</title>
+      <style>
+        text {
+          font-family: Arial, sans-serif;
+          fill: #18334a;
+          text-anchor: middle;
+          font-size: 18px;
+        }
+        .label {
+          font-size: 16px;
+          font-weight: bold;
+          letter-spacing: 1px;
+        }
+        .name {
+          font-size: 24px;
+          font-weight: bold;
+        }
+        .focus text {
+          fill: white;
+        }
+        .action {
+          font-weight: bold;
+          fill: #006c62;
+        }
+      </style>
+      <rect width="1360" height="456" fill="#ffffff" />
+      <text
+        x="52"
+        y="52"
+        style="text-anchor: start; font-size: 26px; font-weight: bold"
+      >
+        Code · {Component name}
+      </text>
+      <text
+        x="1308"
+        y="52"
+        class="label"
+        style="text-anchor: end; fill: #006c62"
+      >
+        C4 / 04
+      </text>
+      <path d="M52 80H1308" stroke="#bccdd7" />
+      <rect
+        x="24"
+        y="106"
+        width="1312"
+        height="252"
+        rx="18"
+        stroke="#657f93"
+        stroke-width="2"
+        stroke-dasharray="8 6"
+        fill="#f7fafc"
+      />
+      <text x="52" y="143" class="label" style="text-anchor: start">
+        COMPONENT · {Component name}
+      </text>
+      <g transform="translate(52 172)" class="external">
+        <rect width="296" height="154" rx="12" fill="#e9eff4" />
+        <text x="148" y="42" class="label">Function</text>
+        <text x="148" y="84" class="name">{Entry point}</text>
+        <text x="148" y="120">{Input}</text>
+      </g>
+      <g transform="translate(532 172)" class="focus">
+        <rect width="296" height="154" rx="12" fill="#124668" />
+        <text x="148" y="42" class="label">Class</text>
+        <text x="148" y="84" class="name">{Abstraction name}</text>
+        <text x="148" y="120">{Rule it enforces}</text>
+      </g>
+      <g transform="translate(1012 172)" class="internal">
+        <rect width="296" height="154" rx="12" fill="#ddf4ef" />
+        <text x="148" y="42" class="label">Interface</text>
+        <text x="148" y="84" class="name">{Collaborator}</text>
+        <text x="148" y="120">{Contract}</text>
+      </g>
+      <g transform="translate(348 249)">
+        <path d="M0 0H170" stroke="#007b70" stroke-width="3" />
+        <path d="M166 -8L182 0L166 8Z" fill="#007b70" />
+        <text x="92" y="-18" class="action">{Calls}</text>
+        <text x="92" y="30">{Method}</text>
+      </g>
+      <g transform="translate(828 249)">
+        <path d="M0 0H170" stroke="#007b70" stroke-width="3" />
+        <path d="M166 -8L182 0L166 8Z" fill="#007b70" />
+        <text x="92" y="-18" class="action">{Depends on}</text>
+        <text x="92" y="30">{Operation}</text>
+      </g>
+      <rect x="52" y="400" width="18" height="18" rx="4" fill="#124668" />
+      <text x="82" y="416" style="text-anchor: start">Focus</text>
+      <rect
+        x="212"
+        y="400"
+        width="34"
+        height="18"
+        rx="4"
+        fill="none"
+        stroke="#657f93"
+        stroke-width="2"
+        stroke-dasharray="5 3"
+      />
+      <text x="258" y="416" style="text-anchor: start">Component boundary</text>
+      <path
+        d="M518 409h42m-10 -7l10 7l-10 7"
+        stroke="#007b70"
+        stroke-width="3"
+        fill="none"
+      />
+      <text x="574" y="416" style="text-anchor: start">
+        Direction of dependency
+      </text>
+    </svg>
+    <button type="button">Download PNG</button>
+    <script>
+      const diagram = document.querySelector("svg");
+      const button = document.querySelector("button");
+      if (diagram && button) {
+        button.onclick = async () => {
+          const image = new Image();
+          image.src =
+            "data:image/svg+xml;charset=utf-8," +
+            encodeURIComponent(new XMLSerializer().serializeToString(diagram));
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = 2 * image.width;
+          canvas.height = 2 * image.height;
+          canvas
+            .getContext("2d")
+            ?.drawImage(image, 0, 0, canvas.width, canvas.height);
+          const link = document.createElement("a");
+          link.download = "code.png";
+          link.href = canvas.toDataURL();
+          link.click();
+        };
+      }
+    </script>
+  </body>
+</html>
