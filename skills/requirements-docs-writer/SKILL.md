@@ -13,7 +13,7 @@ The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **
 
 ## Template
 
-The template is in this skill's [template](template) folder. The agent **MUST** copy its `.md` and `.html` files rather than recreate them, and **MUST NOT** change the template itself.
+The template is in this skill's [template](template) folder. The agent **MUST** copy its `.md` and `.html` files rather than recreate them, and **MUST NOT** change the template itself. For a large set, it **MAY** use a script that reads the template files and fills them in.
 
 ```text
 requirements/
@@ -45,7 +45,7 @@ requirements/
 - A **part** groups the features that serve one actor or one application, such as "Student app" or "Back office". If one part would hold everything, the product still gets one part page.
 - A **feature** is something an actor can use and the team can deliver and accept on its own, such as "Decision tree". A screen, a field, or a button is not a feature.
 - Every feature **MUST** belong to exactly one part, and appear in the `Features` table of `requirements.md`.
-- A feature planned for a later phase **SHOULD** have only rows in `Phases` and `Features`, without a folder, until the sources describe its behavior. Its name is then plain text, not a link.
+- A feature planned for a later phase **SHOULD** have only rows in `Phases` and `Features`, without a folder, until the sources describe its behavior. Its name is then plain text, not a link. When the sources give no phase, write `Later`, and add an open question.
 
 ## Where each fact goes
 
@@ -71,9 +71,10 @@ Each rule and number **MUST** be defined in one row that has an ID or a status. 
 | Pending  | A decision or information is missing, or the sources contradict each other                 |
 
 - A plain statement in the sources, without a hedge or a contradiction, counts as settled. Words such as "recommended", "proposed", "draft", "should probably", or "to confirm" mean that the item is not approved. The agent **MUST NOT** approve its own inferences.
-- When only a detail of an approved item is missing, the item stays `Approved`, with a TODO for the detail.
+- A hedge on a heading, a paragraph, or the start of a list applies to every item under it, unless another place in the sources settles that item.
+- When the behavior is agreed and only a value, a text, or a name is missing, the item stays `Approved`, with a TODO for the detail. When the missing decision would change the behavior, the item is `Pending`.
 - In a table or list without a `Status` column, write "(proposed)" or "(pending)" after an item that is not approved.
-- Every `Pending` item, and every TODO that blocks building or testing, **MUST** have a row in `Open questions` on the same page. The owner is the person who can decide the answer. If the owner is unknown, write `TODO: owner`.
+- Every `Pending` item, and every TODO that blocks building or testing, **MUST** have a row in `Open questions` on the same page. A question about a glossary term goes on the page that depends on the term. The owner is the person who can decide the answer. If the owner is unknown, write `TODO: owner`.
 - When sources contradict each other and do not say which one wins, the agent **MUST** record both versions in the open question, and **MUST NOT** choose one.
 - An answered question is removed, and its answer becomes a requirement.
 
@@ -89,7 +90,9 @@ Each rule and number **MUST** be defined in one row that has an ID or a status. 
 - The first `Version` is `0.1` unless the sources give one. An optional line, such as `Prototype`, is removed when there is nothing to put in it.
 - Discussion, comments, and next actions from the sources **MUST** become a status, an open question, or nothing. They **MUST NOT** be copied into the requirement text.
 - Every `{...}` placeholder **MUST** be replaced. Braces that belong to the content, such as `/orders/{id}`, stay.
-- The agent **MUST** keep the template's headings, their order, and its table columns, and **MUST NOT** add sections, except a level-3 heading under `Requirements` or `Data` that groups a long table. A section with nothing to describe **MUST** be removed together with its links; one with missing information gets a TODO instead.
+- The agent **MUST** keep the template's headings, their order, and its table columns, and **MUST NOT** add sections, except level-3 headings under `Requirements` or `Data`. Such a heading **MAY** group a long table, or hold a reference table with its own columns when the source compares items, such as prices per program, scoring rules, or analytics events. A reference table **MUST** have a `Status` column. A section with nothing to describe **MUST** be removed together with its links; one with missing information gets a TODO instead.
+- In a `Data` table, whether a field is required comes from the sources. If they do not say, write `TODO`.
+- If the sources rank themselves, such as "the latest decision wins over the prototype", list them in that order in the `Sources` line of `requirements.md`, and follow it.
 - An actor, interface, feature, or term **MUST** have the same name in the prose, tables, diagrams, links, and file names.
 
 ## IDs
@@ -133,7 +136,8 @@ Every diagram **MUST** be created and rendered with the [docs-renderer](../docs-
 Each diagram is an HTML file and a PNG rendered from it, with the same name, in the `diagrams/` folder beside its page. The agent **MUST** start from the template's HTML, so that all diagrams share one style.
 
 - The product overview is **REQUIRED**. A part **SHOULD** have a journey diagram when its journey has three or more steps. A feature **SHOULD** have a flow diagram when its flow branches, waits, or involves two or more actors besides the product. Otherwise, remove the image and its link.
-- A diagram **MUST** show the same names and steps as the text and tables on its page. An item that is not approved **MUST** have "proposed" or "pending" in its label.
+- A diagram **MUST** show the same names and steps as the text and tables on its page. If a step can be skipped, an arrow **MUST** show the path around it. Something available at every step, such as a cancel button, is a box without arrows, labeled "every step".
+- An automated actor, such as an AI assistant, is an actor in the product overview and product behavior in a flow. An item that is not approved **MUST** have "proposed" or "pending" in its label.
 - The three-box layout is a starting point. The agent **MUST** add, move, and remove boxes and arrows to match the content, and set the SVG's `width`, `height`, `viewBox`, and background to fit. The template's gaps fit labels of about 14 characters, so widen them for longer ones. Copy the downward arrow in `flow.html` for branches.
 - Colors **MUST** follow this table, and the key **MUST** explain every color and line style that the diagram uses, and nothing else:
 
@@ -176,4 +180,4 @@ The agent **MUST** confirm that:
 - each diagram matches its page, and each PNG matches its HTML;
 - after a rename or removal, the old name is gone from the whole tree, except in the glossary's `Do not use` column and in IDs.
 
-After creating requirements, the reply **MUST** list the open questions, with those that block P1 first, the inferences, the TODOs, and the template sections left out. After an edit, it **MUST** list the changed pages and only the questions, inferences, and TODOs that the edit added or resolved.
+After creating requirements, the reply **MUST** list the open questions, with those that block P1 first, the inferences, the TODOs, and the template sections left out. When there are more than about 15 open questions, group them by topic, and give the number per owner. After an edit, it **MUST** list the changed pages and only the questions, inferences, and TODOs that the edit added or resolved.

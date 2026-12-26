@@ -3,6 +3,7 @@
 - Version: {X.Y}
 - Date: {YYYY-MM-DD}
 - Approved by: {Name or role that approves the requirements}
+- Sources: {Documents and decisions, with the one that wins first}
 
 {Product name} helps {main user} achieve {outcome} by {core capability}.
 
