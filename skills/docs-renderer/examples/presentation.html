@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fleet maintenance subscription: business model</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=block"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+    <style>
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      :root {
+        --navy: var(--color-primary, #0b2239);
+        --accent: var(--color-secondary, #1f5eff);
+        --sky: #7fb2ff;
+        --ink: #1b2733;
+        --muted: #5b6875;
+        --rule: #d3d9df;
+        --tint: #eef3fb;
+        --serif: "Source Serif 4", serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          16px/1.45 Inter,
+          sans-serif;
+      }
+      p,
+      h1,
+      h2,
+      h3,
+      ul {
+        margin: 0;
+      }
+      .slide {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 1280px;
+        height: 720px;
+        padding: 44px 60px 62px;
+        overflow: hidden;
+        break-after: page;
+        background: white;
+      }
+      .slide:last-of-type {
+        break-after: auto;
+      }
+      h2 {
+        min-height: 80px;
+        text-wrap: balance;
+        max-width: 1080px;
+        color: var(--navy);
+        font: 400 31px/1.25 var(--serif);
+      }
+      .body {
+        display: grid;
+        flex: 1;
+        gap: 48px;
+        margin-top: 22px;
+        min-height: 0;
+      }
+      .split {
+        grid-template-columns: 720px 1fr;
+      }
+      footer {
+        position: absolute;
+        right: 60px;
+        bottom: 22px;
+        left: 60px;
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .cover {
+        justify-content: flex-end;
+        padding: 80px;
+        background: var(--navy);
+        color: white;
+      }
+      .cover h1 {
+        max-width: 900px;
+        font: 400 64px/1.1 var(--serif);
+      }
+      .cover p {
+        margin-top: 24px;
+        font-size: 22px;
+      }
+      .cover small {
+        margin-top: 72px;
+        padding-top: 18px;
+        border-top: 1px solid rgb(255 255 255 / 0.35);
+        font-size: 15px;
+      }
+      .exhibit {
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--navy);
+      }
+      .exhibit b {
+        display: block;
+        font-size: 16px;
+      }
+      .exhibit span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .chart {
+        width: 720px;
+        height: 450px;
+      }
+      .summary {
+        align-content: space-between;
+        gap: 0;
+      }
+      .summary div {
+        display: grid;
+        grid-template-columns: 330px 1fr;
+        gap: 40px;
+        padding: 17px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .summary h3 {
+        color: var(--navy);
+        font-size: 18px;
+        line-height: 1.35;
+      }
+      .summary p {
+        font-size: 17px;
+      }
+      .canvas {
+        grid-template-columns: repeat(10, 1fr);
+        grid-template-rows: 1fr 1fr 0.72fr;
+        gap: 10px;
+      }
+      .canvas div {
+        grid-column: span 2;
+        padding: 14px 16px;
+        background: var(--tint);
+      }
+      .canvas .tall {
+        grid-row: span 2;
+      }
+      .canvas .wide {
+        grid-column: span 5;
+      }
+      .canvas .core {
+        background: var(--navy);
+        color: white;
+      }
+      .canvas h3 {
+        margin-bottom: 8px;
+        color: var(--accent);
+        font-size: 15px;
+      }
+      .canvas .core h3 {
+        color: white;
+      }
+      .canvas ul {
+        padding-left: 16px;
+        font-size: 14.5px;
+        line-height: 1.4;
+      }
+      .canvas li + li {
+        margin-top: 5px;
+      }
+      .notes {
+        display: flex;
+        flex-direction: column;
+      }
+      .notes div {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .notes h3 {
+        margin-bottom: 4px;
+        color: var(--navy);
+        font-size: 17px;
+      }
+      .figures div {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        align-items: center;
+        gap: 16px;
+        padding: 21px 0;
+      }
+      .figures strong {
+        color: var(--accent);
+        font: 400 38px/1 var(--serif);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        padding: 0 12px 10px 0;
+        border-bottom: 1px solid var(--navy);
+        color: var(--navy);
+        font-size: 15px;
+        text-align: left;
+        vertical-align: bottom;
+      }
+      td {
+        padding: 20px 12px 20px 0;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+      }
+      td:first-child {
+        color: var(--navy);
+        font-weight: 600;
+      }
+      .heat {
+        margin-top: 14px;
+        border-spacing: 4px;
+        border-collapse: separate;
+      }
+      .heat th {
+        padding: 6px;
+        border: 0;
+        text-align: center;
+      }
+      .heat th:first-child {
+        width: 170px;
+        text-align: left;
+        vertical-align: middle;
+      }
+      .heat td {
+        height: 78px;
+        padding: 0;
+        border: 0;
+        background: #cfe0ff;
+        color: var(--navy);
+        font-size: 20px;
+        font-weight: 400;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .heat .low {
+        background: #f7d9d0;
+      }
+      .heat .base {
+        background: var(--accent);
+        color: white;
+        font-weight: 700;
+      }
+      .key {
+        display: flex;
+        gap: 24px;
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .key span::before {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 8px;
+        background: var(--c);
+        content: "";
+      }
+    </style>
+  </head>
+  <body>
+    <section class="slide cover">
+      <h1>Fleet maintenance subscription</h1>
+      <p>Business model and path to profitability</p>
+      <small>Sample deck. The product and all figures are fictional.</small>
+    </section>
+
+    <section class="slide">
+      <h2>
+        A per-vehicle subscription can reach $70 million in revenue and break
+        even in year 5
+      </h2>
+      <div class="body summary">
+        <div>
+          <h3>Fleets lose money to breakdowns they could prevent</h3>
+          <p>
+            Predicting failures saves an operator $1,100 per vehicle a year. The
+            subscription costs $360, so the customer keeps two-thirds of the
+            value.
+          </p>
+        </div>
+        <div>
+          <h3>Revenue is mostly recurring</h3>
+          <p>
+            Subscriptions provide 78 percent of year 5 revenue. Parts
+            commissions and onboarding fees provide the rest.
+          </p>
+        </div>
+        <div>
+          <h3>Each vehicle pays back in 20 months</h3>
+          <p>
+            A vehicle contributes $294 a year against an acquisition cost of
+            $490. At 12 percent annual churn, it returns five times that cost.
+          </p>
+        </div>
+        <div>
+          <h3>Growth needs $29 million of funding</h3>
+          <p>
+            Losses peak in year 3, when acquisition spending runs ahead of
+            contribution. The business breaks even in year 5.
+          </p>
+        </div>
+        <div>
+          <h3>Churn and acquisition cost decide the outcome</h3>
+          <p>
+            Three pilots should test both, along with the savings claim, before
+            the company commits to scaling.
+          </p>
+        </div>
+      </div>
+      <footer>
+        <span>Source: Illustrative business model</span><span>2</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <h2>
+        The model turns vehicle data into recurring revenue by preventing
+        breakdowns
+      </h2>
+      <div class="body canvas">
+        <div class="tall">
+          <h3>Key partners</h3>
+          <ul>
+            <li>Telematics device makers</li>
+            <li>Independent repair shops</li>
+            <li>Parts distributors</li>
+            <li>Mobile network operators</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Key activities</h3>
+          <ul>
+            <li>Train failure models</li>
+            <li>Onboard fleets</li>
+            <li>Manage the repair network</li>
+          </ul>
+        </div>
+        <div class="tall core">
+          <h3>Value proposition</h3>
+          <ul>
+            <li>Warns of failures before they stop a vehicle</li>
+            <li>Books the repair at a vetted shop</li>
+            <li>Orders parts at agreed prices</li>
+            <li>One fixed price per vehicle</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Customer relationships</h3>
+          <ul>
+            <li>Named success manager</li>
+            <li>Quarterly savings review</li>
+          </ul>
+        </div>
+        <div class="tall">
+          <h3>Customer segments</h3>
+          <ul>
+            <li>Delivery fleets with 50 to 500 vans</li>
+            <li>Regional trucking companies</li>
+            <li>Field service operators</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Key resources</h3>
+          <ul>
+            <li>Failure history data</li>
+            <li>Prediction models</li>
+            <li>Repair shop network</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Channels</h3>
+          <ul>
+            <li>Direct sales</li>
+            <li>Telematics resellers</li>
+            <li>Leasing companies</li>
+          </ul>
+        </div>
+        <div class="wide">
+          <h3>Cost structure</h3>
+          <ul>
+            <li>Cost to serve: connectivity, cloud, and support</li>
+            <li>Customer acquisition, the largest cost from year 2</li>
+          </ul>
+        </div>
+        <div class="wide">
+          <h3>Revenue streams</h3>
+          <ul>
+            <li>Subscription of $30 per vehicle per month</li>
+            <li>Commission on parts and a one-time onboarding fee</li>
+          </ul>
+        </div>
+      </div>
+      <footer>
+        <span>Source: Illustrative business model</span><span>3</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <h2>
+        Customers keep two-thirds of the value, which makes the price easy to
+        justify
+      </h2>
+      <div class="body split">
+        <div>
+          <div class="exhibit">
+            <b>Annual value to the customer</b><span>$ per vehicle</span>
+          </div>
+          <div class="chart" id="value"></div>
+        </div>
+        <div class="notes">
+          <div>
+            <h3>Breakdowns are the largest saving</h3>
+            <p>
+              Avoided towing, rental, and missed deliveries make up 56 percent
+              of the gross saving.
+            </p>
+          </div>
+          <div>
+            <h3>Price follows value</h3>
+            <p>
+              The subscription takes $360 of the $1,100 saved, about 33 percent.
+            </p>
+          </div>
+          <div>
+            <h3>The saving can be measured</h3>
+            <p>
+              Each quarterly review compares repair and downtime costs with the
+              customer's own baseline.
+            </p>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <span>Source: Illustrative business model</span><span>4</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <h2>
+        Subscriptions rise from 69 to 78 percent of revenue as the fleet reaches
+        150,000 vehicles
+      </h2>
+      <div class="body split">
+        <div>
+          <div class="exhibit">
+            <b>Revenue by stream</b><span>$ million</span>
+          </div>
+          <div class="chart" id="revenue"></div>
+        </div>
+        <div class="notes">
+          <div>
+            <h3>Subscription</h3>
+            <p>$30 per active vehicle per month, billed annually.</p>
+          </div>
+          <div>
+            <h3>Parts commission</h3>
+            <p>Paid by distributors, about $60 per active vehicle a year.</p>
+          </div>
+          <div>
+            <h3>Onboarding</h3>
+            <p>
+              $100 per new vehicle, set to cover the cost of the device and its
+              installation.
+            </p>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <span
+          >Note: Active vehicles are 5,000, 20,000, 50,000, 95,000, and 150,000
+          in years 1 to 5. Source: Illustrative business model</span
+        ><span>5</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <h2>
+        Each vehicle contributes $294 a year and repays its acquisition cost in
+        20 months
+      </h2>
+      <div class="body split">
+        <div>
+          <div class="exhibit">
+            <b>Annual contribution</b
+            ><span>$ per active vehicle, excluding onboarding</span>
+          </div>
+          <div class="chart" id="unit"></div>
+        </div>
+        <div class="notes figures">
+          <div>
+            <strong>70%</strong>
+            <p>contribution margin on recurring revenue</p>
+          </div>
+          <div>
+            <strong>$490</strong>
+            <p>cost to acquire one vehicle</p>
+          </div>
+          <div>
+            <strong>$2,450</strong>
+            <p>lifetime contribution at 12 percent annual churn</p>
+          </div>
+          <div>
+            <strong>5.0x</strong>
+            <p>lifetime contribution over acquisition cost</p>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <span
+          >Note: Lifetime contribution is annual contribution divided by churn,
+          not discounted. Source: Illustrative business model</span
+        ><span>6</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <h2>
+        The plan needs about $29 million of funding before it breaks even in
+        year 5
+      </h2>
+      <div class="body split">
+        <div>
+          <div class="exhibit">
+            <b>Operating profit, annual and cumulative</b><span>$ million</span>
+          </div>
+          <div class="chart" id="profit"></div>
+        </div>
+        <div class="notes">
+          <div>
+            <h3>Losses peak in year 3</h3>
+            <p>
+              The company adds 32,400 vehicles that year and spends $15.9
+              million to acquire them.
+            </p>
+          </div>
+          <div>
+            <h3>Contribution then catches up</h3>
+            <p>
+              By year 5, active vehicles contribute $44.1 million, enough to
+              cover acquisition and fixed costs.
+            </p>
+          </div>
+          <div>
+            <h3>Growth sets the funding need</h3>
+            <p>
+              Slower acquisition would lower the peak, but would also delay
+              revenue.
+            </p>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <span
+          >Note: Before interest, tax, and working capital. Source: Illustrative
+          business model</span
+        ><span>7</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <h2>
+        Returns stay at or above three times unless churn and acquisition cost
+        worsen together
+      </h2>
+      <div class="body split">
+        <div>
+          <div class="exhibit">
+            <b>Lifetime contribution over acquisition cost</b
+            ><span
+              >Multiple, by annual churn and acquisition cost per vehicle</span
+            >
+          </div>
+          <table class="heat">
+            <tr>
+              <th>Annual churn</th>
+              <th>$350</th>
+              <th>$490</th>
+              <th>$630</th>
+              <th>$770</th>
+            </tr>
+            <tr>
+              <th>8 percent</th>
+              <td>10.5x</td>
+              <td>7.5x</td>
+              <td>5.8x</td>
+              <td>4.8x</td>
+            </tr>
+            <tr>
+              <th>12 percent</th>
+              <td>7.0x</td>
+              <td class="base">5.0x</td>
+              <td>3.9x</td>
+              <td>3.2x</td>
+            </tr>
+            <tr>
+              <th>16 percent</th>
+              <td>5.3x</td>
+              <td>3.8x</td>
+              <td class="low">2.9x</td>
+              <td class="low">2.4x</td>
+            </tr>
+            <tr>
+              <th>20 percent</th>
+              <td>4.2x</td>
+              <td>3.0x</td>
+              <td class="low">2.3x</td>
+              <td class="low">1.9x</td>
+            </tr>
+          </table>
+          <div class="key">
+            <span style="--c: var(--accent)">Base case</span
+            ><span style="--c: #cfe0ff">3x or more</span
+            ><span style="--c: #f7d9d0">Below 3x</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div>
+            <h3>One miss is affordable</h3>
+            <p>
+              Churn can reach 20 percent, or acquisition cost $770, and the
+              multiple still holds at three.
+            </p>
+          </div>
+          <div>
+            <h3>Two misses are not</h3>
+            <p>
+              At 16 percent churn and $630 per vehicle, the multiple falls to
+              2.9.
+            </p>
+          </div>
+          <div>
+            <h3>Both levers count equally</h3>
+            <p>
+              Cutting either churn or acquisition cost by a third lifts the
+              multiple to 7.5.
+            </p>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <span>Source: Illustrative business model</span><span>8</span>
+      </footer>
+    </section>
+
+    <section class="slide">
+      <h2>
+        Three pilots should test the riskiest assumptions before the company
+        scales
+      </h2>
+      <div class="body" style="align-content: start">
+        <table>
+          <tr>
+            <th style="width: 230px">Assumption</th>
+            <th style="width: 390px">Pilot</th>
+            <th style="width: 290px">Continue if</th>
+            <th>Timing</th>
+          </tr>
+          <tr>
+            <td>Customers save $1,100 per vehicle</td>
+            <td>
+              Run the service on half of each pilot fleet and compare costs with
+              the other half
+            </td>
+            <td>Measured saving is at least $900 per vehicle a year</td>
+            <td>Months 1 to 6</td>
+          </tr>
+          <tr>
+            <td>A vehicle costs $490 to acquire</td>
+            <td>
+              Sell through direct sales, resellers, and leasing companies side
+              by side
+            </td>
+            <td>At least one channel stays below $630 per vehicle</td>
+            <td>Months 3 to 9</td>
+          </tr>
+          <tr>
+            <td>Churn stays at 12 percent</td>
+            <td>
+              Offer annual contracts with a quarterly savings review to the
+              first customers
+            </td>
+            <td>At least 88 percent of vehicles renew</td>
+            <td>Months 1 to 14</td>
+          </tr>
+        </table>
+        <p style="padding: 18px 22px; background: var(--tint); font-size: 17px">
+          <b>Decision needed:</b> approve the three pilots, and hold the
+          scale-up budget until the renewal result is in.
+        </p>
+      </div>
+      <footer>
+        <span>Source: Illustrative business model</span><span>9</span>
+      </footer>
+    </section>
+
+    <script>
+      const css = getComputedStyle(document.documentElement);
+      const [navy, accent, sky, ink, muted] = [
+        "navy",
+        "accent",
+        "sky",
+        "ink",
+        "muted",
+      ].map((name) => css.getPropertyValue(`--${name}`).trim());
+      const years = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5"];
+      const draw = (id, categories, series, options = {}) =>
+        echarts
+          .init(document.getElementById(id), null, { renderer: "svg" })
+          .setOption({
+            animation: false,
+            textStyle: { fontFamily: "Inter", color: ink },
+            grid: { left: 0, right: 0, top: 50, bottom: 48 },
+            xAxis: {
+              type: "category",
+              data: categories,
+              axisTick: { show: false },
+              axisLine: { onZero: false, lineStyle: { color: muted } },
+              axisLabel: {
+                fontSize: 14,
+                color: ink,
+                interval: 0,
+                lineHeight: 18,
+              },
+            },
+            yAxis: { type: "value", show: false },
+            series,
+            ...options,
+          });
+      const waterfall = (id, steps) => {
+        let level = 0;
+        const bars = steps.map(({ name, value, total }) => {
+          const base = total ? 0 : Math.min(level, level + value);
+          level = total ? value : level + value;
+          return { name, value, total, base };
+        });
+        draw(
+          id,
+          bars.map(({ name }) => name),
+          [
+            {
+              type: "bar",
+              stack: "a",
+              silent: true,
+              itemStyle: { color: "transparent" },
+              data: bars.map(({ base }) => base),
+            },
+            {
+              type: "bar",
+              stack: "a",
+              barWidth: "62%",
+              data: bars.map(({ value, total }) => ({
+                value: Math.abs(value),
+                itemStyle: { color: total ? navy : value < 0 ? sky : accent },
+              })),
+              label: {
+                show: true,
+                position: "top",
+                fontSize: 17,
+                fontWeight: 600,
+                color: ink,
+                formatter: ({ dataIndex }) =>
+                  bars[dataIndex].value
+                    .toLocaleString("en-US")
+                    .replace("-", "\u2212"),
+              },
+            },
+          ],
+        );
+      };
+
+      waterfall("value", [
+        { name: "Fewer\nbreakdowns", value: 620 },
+        { name: "Cheaper\nrepairs", value: 310 },
+        { name: "Less\nadministration", value: 170 },
+        { name: "Gross\nsaving", value: 1100, total: true },
+        { name: "Subscription", value: -360 },
+        { name: "Net\nsaving", value: 740, total: true },
+      ]);
+      waterfall("unit", [
+        { name: "Subscription", value: 360 },
+        { name: "Parts\ncommission", value: 60 },
+        { name: "Recurring\nrevenue", value: 420, total: true },
+        { name: "Connectivity", value: -48 },
+        { name: "Cloud", value: -30 },
+        { name: "Support", value: -48 },
+        { name: "Contribution", value: 294, total: true },
+      ]);
+
+      const totals = [2.6, 10.0, 24.2, 45.0, 69.6];
+      const stream = (name, color, data) => ({
+        name,
+        type: "bar",
+        stack: "a",
+        barWidth: "58%",
+        itemStyle: { color },
+        data,
+      });
+      draw(
+        "revenue",
+        years,
+        [
+          {
+            ...stream("Subscription", navy, [1.8, 7.2, 18.0, 34.2, 54.0]),
+            label: {
+              show: true,
+              color: "white",
+              fontSize: 15,
+              formatter: ({ value }) => (value > 5 ? value.toFixed(1) : ""),
+            },
+          },
+          {
+            ...stream("Parts commission", accent, [0.3, 1.2, 3.0, 5.7, 9.0]),
+            label: {
+              show: true,
+              color: "white",
+              fontSize: 15,
+              formatter: ({ value }) => (value > 5 ? value.toFixed(1) : ""),
+            },
+          },
+          {
+            ...stream("Onboarding", sky, [0.5, 1.6, 3.2, 5.1, 6.6]),
+            label: {
+              show: true,
+              position: "top",
+              color: ink,
+              fontSize: 17,
+              fontWeight: 600,
+              formatter: ({ dataIndex }) => totals[dataIndex].toFixed(1),
+            },
+          },
+        ],
+        {
+          legend: {
+            left: 0,
+            top: 10,
+            itemWidth: 12,
+            itemHeight: 12,
+            itemGap: 24,
+            textStyle: { fontSize: 14, color: ink },
+          },
+        },
+      );
+
+      const signed = ({ value }) =>
+        (value > 0 ? "+" : "\u2212") + Math.abs(value).toFixed(1);
+      draw(
+        "profit",
+        years,
+        [
+          {
+            name: "Annual",
+            type: "bar",
+            barWidth: "46%",
+            itemStyle: { color: navy },
+            data: [-5.0, -7.8, -9.2, -7.1, 0.6].map((value) => ({
+              value,
+              label: { position: "top" },
+            })),
+            label: {
+              show: true,
+              fontSize: 16,
+              fontWeight: 600,
+              color: ink,
+              formatter: signed,
+            },
+          },
+          {
+            name: "Cumulative",
+            type: "line",
+            symbol: "circle",
+            symbolSize: 9,
+            lineStyle: { color: accent, width: 3 },
+            itemStyle: { color: accent },
+            data: [-5.0, -12.7, -21.9, -29.0, -28.4],
+            label: {
+              show: true,
+              position: "bottom",
+              distance: 8,
+              fontSize: 16,
+              fontWeight: 600,
+              color: accent,
+              formatter: signed,
+            },
+          },
+        ],
+        {
+          yAxis: { type: "value", show: false, min: -33, max: 3 },
+          legend: {
+            left: 0,
+            top: 10,
+            itemGap: 24,
+            textStyle: { fontSize: 14, color: ink },
+          },
+        },
+      );
+    </script>
+  </body>
+</html>

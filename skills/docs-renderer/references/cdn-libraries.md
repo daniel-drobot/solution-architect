@@ -96,7 +96,7 @@ Mermaid 13 no longer draws icons on its own. The `mermaid-max` build includes ic
 | Plotly     | `https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.4.0/plotly.min.js`                                                                      | Not animated; pass `{ staticPlot: true }`   |
 | Vega-Lite  | `https://cdn.jsdelivr.net/npm/vega@6.4.4`, `https://cdn.jsdelivr.net/npm/vega-lite@6.5.0`, `https://cdn.jsdelivr.net/npm/vega-embed@8.0.0` | Not animated                                |
 
-ECharts is the best default: it covers most chart types and draws SVG with `echarts.init(element, null, { renderer: "svg" })`. The [slides example](../examples/slides.html) shows it. Chart.js draws only on canvas, so its charts are images in a PDF. Give every chart container an explicit width and height.
+ECharts is the best default: it covers most chart types and draws SVG with `echarts.init(element, null, { renderer: "svg" })`. The [presentation example](../examples/presentation.html) shows it. Chart.js draws only on canvas, so its charts are images in a PDF. Give every chart container an explicit width and height.
 
 ## Code and formulas
 
