@@ -27,7 +27,7 @@ When multiple normative requirements apply simultaneously, the agent **MUST** sa
 - Code comments **MUST NOT** contain code examples.
 - When requested, code comments **MUST** explain why a module or abstraction exists rather than what it does.
 
-# GIT Intructions
+## GIT Intructions
 
 - The agent **MUST NOT** commit superpowers or speckit specifications and plans.
 - The agent **MUST NOT** commit anything unless the user explicitly requests it.
