@@ -73,10 +73,12 @@ Each diagram **MUST** stay at its own level: no components in the container diag
 
 ## Diagrams
 
-Each diagram is an HTML file and a PNG with the same name, in the `diagrams/` folder beside its page.
+Every diagram **MUST** be created and rendered with the [docs-renderer](../docs-renderer/SKILL.md) skill. The agent **MUST** load that skill before it creates or changes a diagram, and follow its rules for writing HTML, rendering, and checking the result. It **MUST NOT** use another tool or format, such as inline Mermaid, ASCII art, PlantUML, or a browser screenshot.
+
+Each diagram is an HTML file and a PNG rendered from it, with the same name, in the `diagrams/` folder beside its page. The agent **MUST** start from the template's HTML rather than from the examples or the Mermaid option in `docs-renderer`, so that all C4 diagrams share one style.
 
 - The diagram and the tables below it **MUST** show the same elements and relationships, with the same actions and protocols. The component page's `Code` section has no relationship table, so the code diagram takes its arrows from `Collaborators` on the abstraction pages.
-- The three-box layout is a starting point. The agent **MUST** add, move, and remove boxes and arrows to match the system, and set the SVG's `width`, `height`, `viewBox`, and background, and the page's `max-width`, to fit. Leave a gap between boxes of at least the label width plus 40 pixels.
+- The three-box layout is a starting point. The agent **MUST** add, move, and remove boxes and arrows to match the system, and set the SVG's `width`, `height`, `viewBox`, and background to fit. The template's gaps suit only short labels, so widen them for longer ones. In the context diagram, remove the second line under an arrow unless the table's action includes it.
 - Colors **MUST** follow this table:
 
   | Diagram    | Dark blue `#124668`    | Mint `#ddf4ef`               | Gray `#e9eff4`                                |
@@ -86,32 +88,26 @@ Each diagram is an HTML file and a PNG with the same name, in the `diagrams/` fo
   | Components | Components with a page | Other components             | People, containers, and systems that interact |
   | Code       | Explained abstractions | Interfaces and collaborators | Entry points                                  |
 
-- The agent **MUST** keep the title, the `C4 / 0N` label, the fonts, the `Download PNG` button, and its script.
+- The agent **MUST** keep the title, the `C4 / 0N` label, and the fonts.
 - The key **MUST** explain every color, line style, and boundary that the diagram uses, and nothing else. The template's key covers only some of them: replace `Focus` with what dark blue stands for, and add the missing colors.
 - When a diagram no longer fits about 12 boxes, the agent **SHOULD** split it by user goal rather than shrink the text.
 
 ### Render the PNG
 
-After every change to a diagram's HTML, the agent **MUST** regenerate its PNG. It **MUST NOT** leave a PNG copied from the template.
-
-Rendering the page itself would also capture its gray background and the button, so render only the SVG, with the SVG's own width and height. `docs_renderer` is in the `bin` folder of the `docs-renderer` skill, which also lists the binary for each system. Use its full path, and any temporary folder:
+After every change to a diagram's HTML, the agent **MUST** render its PNG again, passing the SVG's own width and height. It **MUST NOT** leave a PNG copied from the template.
 
 ```bash
-{ printf '<!doctype html><meta charset="utf-8"><style>body{margin:0}svg{display:block}</style>'
-  sed -n '/<svg/,/<\/svg>/p' diagrams/containers.html; } > "$TMPDIR/containers.html"
-docs_renderer-macos html "$TMPDIR/containers.html" -o diagrams/containers.png --width 1360 --height 456
+docs_renderer-macos html diagrams/containers.html -o diagrams/containers.png --width 1360 --height 456
 ```
 
-If `docs_renderer` is unavailable, open the HTML in a browser and use **Download PNG**. If neither works, the agent **MUST** tell the user which PNGs are out of date.
-
-The agent **MUST** open every PNG it renders, fix overlapping or cut-off text, labels on borders, and arrows that cross boxes, and render again.
+Replace `docs_renderer-macos` with the full path to the binary for the current system, as listed in `docs-renderer`. If it cannot run, the agent **MUST** tell the user why and which PNGs are missing or out of date, and **MUST NOT** produce them another way.
 
 ## Editing existing docs
 
 1. Find every place that mentions the changed element: search the whole tree for its name, its file name, and its anchors, including the HTML diagrams.
 2. Update every level that shows it. A new external system appears in both the context and the container views; a new container appears in the container view and in the pages of the containers that interact with it.
 3. When an element is renamed, rename its folder and files, and fix the links to and from them. When it is removed, delete its page, rows, boxes, and arrows.
-4. Render the changed diagrams.
+4. Render the changed diagrams with `docs-renderer`.
 
 Edits **MUST** be limited to what the user requested and what this skill requires as a result. If the docs and the code disagree on something else, the agent **MUST** report it rather than fix it silently. The same applies to older pages that break this skill's rules in places the request does not touch.
 

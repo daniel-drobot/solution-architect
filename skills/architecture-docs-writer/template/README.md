@@ -41,8 +41,9 @@ arrows to match your system. Keep each pair together in the page's
 `diagrams/` folder. Use `code/diagrams/` for any extra detail specific to
 one abstraction.
 
-Edit the SVG labels and shapes in the HTML source. Open the saved file in
-a browser, select **Download PNG** and replace the preview next to it.
+Edit the SVG labels and shapes in the HTML source. Then render the saved
+file with the `docs-renderer` skill, at the SVG's width and height, to
+replace the preview next to it.
 
 Give each diagram a title, a boundary where needed and a key. Label arrows
 with specific actions such as “Submits order”. Include protocols between

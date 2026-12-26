@@ -6,24 +6,10 @@
     <title>Components · {Container name}</title>
     <style>
       body {
-        margin: 4vw auto;
-        max-width: 1360px;
-        background: #edf2f6;
+        margin: 0;
       }
       svg {
         display: block;
-        width: 100%;
-        height: auto;
-      }
-      button {
-        background: #124668;
-        color: white;
-        font: bold 16px Arial;
-        padding: 12px 20px;
-        border: 0;
-        border-radius: 6px;
-        cursor: pointer;
-        margin: 20px;
       }
     </style>
   </head>
@@ -146,29 +132,5 @@
         Direction of interaction
       </text>
     </svg>
-    <button type="button">Download PNG</button>
-    <script>
-      const diagram = document.querySelector("svg");
-      const button = document.querySelector("button");
-      if (diagram && button) {
-        button.onclick = async () => {
-          const image = new Image();
-          image.src =
-            "data:image/svg+xml;charset=utf-8," +
-            encodeURIComponent(new XMLSerializer().serializeToString(diagram));
-          await image.decode();
-          const canvas = document.createElement("canvas");
-          canvas.width = 2 * image.width;
-          canvas.height = 2 * image.height;
-          canvas
-            .getContext("2d")
-            ?.drawImage(image, 0, 0, canvas.width, canvas.height);
-          const link = document.createElement("a");
-          link.download = "components.png";
-          link.href = canvas.toDataURL();
-          link.click();
-        };
-      }
-    </script>
   </body>
 </html>
