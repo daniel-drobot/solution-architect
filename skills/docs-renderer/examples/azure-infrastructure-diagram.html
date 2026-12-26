@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Azure web application infrastructure</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block"
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #475569;
+        --azure: #0078d4;
+        --network: #5b6abf;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: Inter, sans-serif;
+      }
+      .canvas {
+        position: relative;
+        width: 1311px;
+        height: 1176px;
+        background: #f8fafc;
+      }
+      header {
+        position: absolute;
+        left: 36px;
+        top: 32px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .group,
+      .node {
+        position: absolute;
+        left: calc(var(--x) * 1px);
+        top: calc(var(--y) * 1px);
+        width: calc(var(--w, 190) * 1px);
+        height: calc(var(--h, 124) * 1px);
+      }
+      .group {
+        border: 1.5px dashed var(--c);
+      }
+      .group > span {
+        position: absolute;
+        right: 18px;
+        top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--c);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .group img {
+        height: 20px;
+      }
+      .node {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        text-align: center;
+      }
+      .node img {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 6px;
+        object-fit: contain;
+      }
+      .node b {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .node small {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #edges {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #edges path {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1.75;
+      }
+      #edges circle {
+        fill: var(--line);
+      }
+      #edges text {
+        fill: var(--ink);
+        stroke: #f8fafc;
+        stroke-width: 6px;
+        paint-order: stroke;
+        font-size: 12.5px;
+        font-weight: 500;
+        text-anchor: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <header>
+        <h1>Web application infrastructure</h1>
+        <p>
+          The backend and the background jobs both use document storage, email,
+          and the database
+        </p>
+      </header>
+
+      <section
+        class="group"
+        style="--c: var(--azure); --x: 250; --y: 284; --w: 1029; --h: 860"
+      >
+        <span
+          ><img
+            src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-resource-groups/default.svg"
+            alt=""
+          />Resource group</span
+        >
+      </section>
+      <section
+        class="group"
+        style="--c: var(--network); --x: 274; --y: 322; --w: 981; --h: 662"
+      >
+        <span
+          ><img
+            src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-virtual-networks/default.svg"
+            alt=""
+          />Virtual network</span
+        >
+      </section>
+
+      <article class="node" id="users" style="--x: 25; --y: 516">
+        <img
+          src="https://api.iconify.design/lucide/users.svg?color=%23334155"
+          alt=""
+        /><b>Users</b><small>https://app.example.com</small>
+      </article>
+      <article class="node" id="key-vault" style="--x: 300; --y: 112">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-key-vaults/default.svg"
+          alt=""
+        /><b>Key Vault</b><small>Organization-wide</small>
+      </article>
+      <article class="node" id="directory" style="--x: 690; --y: 112">
+        <img
+          src="https://api.iconify.design/selfhst/microsoft-entra-id.svg"
+          alt=""
+        /><b>Microsoft Entra ID</b><small>Azure Active Directory</small>
+      </article>
+      <article class="node" id="identity" style="--x: 300; --y: 350">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-managed-identities/default.svg"
+          alt=""
+        /><b>Managed Identity</b><small>Access to Key Vault</small>
+      </article>
+      <article class="node" id="gateway" style="--x: 300; --y: 516">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-application-gateways/default.svg"
+          alt=""
+        /><b>Application Gateway</b><small>WAF V2</small>
+      </article>
+      <article class="node" id="public-ip" style="--x: 300; --y: 682">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-public-ip-addresses/default.svg"
+          alt=""
+        /><b>Public IP Address</b><small>With DNS name</small>
+      </article>
+      <article class="node" id="cdn" style="--x: 300; --y: 1002">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-storage-accounts/default.svg"
+          alt=""
+        /><b>Storage Account</b><small>CDN</small>
+      </article>
+      <article class="node" id="frontend" style="--x: 480; --y: 350">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-app-services/default.svg"
+          alt=""
+        /><b>App Service</b><small>Frontend</small>
+      </article>
+      <article class="node" id="backend" style="--x: 690; --y: 516">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-app-services/default.svg"
+          alt=""
+        /><b>App Service</b><small>Backend</small>
+      </article>
+      <article class="node" id="jobs" style="--x: 690; --y: 682">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-app-services/default.svg"
+          alt=""
+        /><b>App Service</b><small>Background jobs</small>
+      </article>
+      <article class="node" id="documents" style="--x: 890; --y: 516">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-storage-accounts/default.svg"
+          alt=""
+        /><b>Storage Account</b><small>Documents</small>
+      </article>
+      <article class="node" id="emails" style="--x: 890; --y: 682">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-logic-apps/default.svg"
+          alt=""
+        /><b>Logic App</b><small>Emails</small>
+      </article>
+      <article class="node" id="private-link" style="--x: 890; --y: 848">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-private-link/default.svg"
+          alt=""
+        /><b>Private Link</b><small>Access to database</small>
+      </article>
+      <article class="node" id="office" style="--x: 1060; --y: 682">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-api-connections/default.svg"
+          alt=""
+        /><b>API Connection</b><small>Office 365</small>
+      </article>
+      <article class="node" id="postgres" style="--x: 1060; --y: 848">
+        <img
+          src="https://cdn.jsdelivr.net/npm/@thesvg/static@4.1.9/dist/svg/azure-azure-database-postgresql-server/default.svg"
+          alt=""
+        /><b>PostgreSQL</b><small>Azure Database</small>
+      </article>
+
+      <svg id="edges">
+        <defs>
+          <marker
+            id="arrow"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path d="M0 0L10 5L0 10z" style="fill: var(--line); stroke: none" />
+          </marker>
+        </defs>
+      </svg>
+    </main>
+
+    <script>
+      const edges = [
+        {
+          from: "users.right",
+          to: "gateway.left",
+          label: "HTTPS",
+          at: [207, 554],
+        },
+        {
+          from: "users.bottom",
+          to: "cdn.left",
+          label: "HTTPS",
+          at: [120, 840],
+        },
+        { from: "gateway.top", to: "identity.bottom" },
+        {
+          from: "identity.top",
+          to: "key-vault.bottom",
+          label: "Get domain certificate",
+          at: [395, 262],
+        },
+        { from: "gateway.bottom", to: "public-ip.top" },
+        {
+          from: "gateway.right",
+          to: "frontend.left",
+          label: "/home",
+          at: [485, 502],
+        },
+        {
+          from: "gateway.right",
+          to: "backend.left",
+          label: "/api",
+          at: [611, 554],
+        },
+        {
+          from: "frontend.top",
+          to: "directory.left",
+          label: "Authenticate user with MSAL.js",
+          at: [575, 262],
+        },
+        {
+          from: "backend.top",
+          to: "directory.bottom",
+          label: "Get user info via MS Graph API",
+          at: [785, 262],
+        },
+        { from: "backend.right", to: "documents.left" },
+        { from: "backend.right", to: "emails.left" },
+        { from: "backend.right", to: "private-link.left" },
+        { from: "jobs.right", to: "documents.left" },
+        { from: "jobs.right", to: "emails.left" },
+        { from: "jobs.right", to: "private-link.left" },
+        { from: "emails.right", to: "office.left" },
+        { from: "private-link.right", to: "postgres.left" },
+      ];
+
+      const junctions = [
+        [485, 554],
+        [885, 554],
+        [885, 720],
+      ];
+
+      const svg = document.getElementById("edges");
+      const anchor = (reference) => {
+        const [id, side] = reference.split(".");
+        const node = document.getElementById(id);
+        const icon = node.querySelector("img");
+        const gap = 10;
+        const cx = node.offsetLeft + node.offsetWidth / 2;
+        const cy = node.offsetTop + icon.offsetTop + icon.offsetHeight / 2;
+        const reach = icon.offsetWidth / 2 + gap;
+        const points = {
+          left: [cx - reach, cy],
+          right: [cx + reach, cy],
+          top: [cx, node.offsetTop - gap],
+          bottom: [cx, node.offsetTop + node.offsetHeight],
+        };
+        return {
+          point: points[side],
+          horizontal: side === "left" || side === "right",
+        };
+      };
+      const add = (name, attributes, text = "") => {
+        const element = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          name,
+        );
+        for (const [key, value] of Object.entries(attributes))
+          element.setAttribute(key, value);
+        element.textContent = text;
+        svg.append(element);
+      };
+      const route = (start, end) => {
+        const [x1, y1] = start.point;
+        const [x2, y2] = end.point;
+        if (start.horizontal && end.horizontal)
+          return `M${x1} ${y1}H${(x1 + x2) / 2}V${y2}H${x2}`;
+        if (!start.horizontal && !end.horizontal)
+          return `M${x1} ${y1}V${(y1 + y2) / 2}H${x2}V${y2}`;
+        return start.horizontal
+          ? `M${x1} ${y1}H${x2}V${y2}`
+          : `M${x1} ${y1}V${y2}H${x2}`;
+      };
+
+      for (const { from, to } of edges)
+        add("path", {
+          d: route(anchor(from), anchor(to)),
+          "marker-end": "url(#arrow)",
+        });
+      for (const [cx, cy] of junctions) add("circle", { cx, cy, r: 4 });
+      for (const { label, at } of edges)
+        if (label) add("text", { x: at[0], y: at[1] + 4 }, label);
+    </script>
+  </body>
+</html>

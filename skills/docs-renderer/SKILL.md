@@ -13,14 +13,14 @@ The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **
 
 ## Choose the input
 
-| Deliverable                                      | Write    | Render with                 | Start from                                                               |
-| ------------------------------------------------ | -------- | --------------------------- | ------------------------------------------------------------------------ |
-| Specification, report, or other long text        | Markdown | `md`                        |                                                                          |
-| Simple text slides                               | Markdown | `md --layout slides`        |                                                                          |
-| Designed slides with cards, charts, or diagrams  | HTML     | `html`, output `.pdf`       | [examples/slides.html](examples/slides.html)                             |
-| Architecture or cloud diagram with product icons | HTML     | `html`, output `.png`       | [examples/architecture-diagram.html](examples/architecture-diagram.html) |
-| Flowchart, sequence, ER, state, or C4 diagram    | HTML     | `html` with Mermaid         | [references/cdn-libraries.md](references/cdn-libraries.md#mermaid)       |
-| Chart                                            | HTML     | `html` with a chart library | [references/cdn-libraries.md](references/cdn-libraries.md#charts)        |
+| Deliverable                                      | Write    | Render with                 | Start from                                                                                                                                                                                                                                                  |
+| ------------------------------------------------ | -------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Specification, report, or other long text        | Markdown | `md`                        |                                                                                                                                                                                                                                                             |
+| Simple text slides                               | Markdown | `md --layout slides`        |                                                                                                                                                                                                                                                             |
+| Designed slides with cards, charts, or diagrams  | HTML     | `html`, output `.pdf`       | [examples/slides.html](examples/slides.html)                                                                                                                                                                                                                |
+| Architecture or cloud diagram with product icons | HTML     | `html`, output `.png`       | [examples/architecture-diagram.html](examples/architecture-diagram.html), or [examples/azure-infrastructure-diagram.html](examples/azure-infrastructure-diagram.html) ([PNG](examples/azure-infrastructure-diagram.png)) for nested groups and shared lines |
+| Flowchart, sequence, ER, state, or C4 diagram    | HTML     | `html` with Mermaid         | [references/cdn-libraries.md](references/cdn-libraries.md#mermaid)                                                                                                                                                                                          |
+| Chart                                            | HTML     | `html` with a chart library | [references/cdn-libraries.md](references/cdn-libraries.md#charts)                                                                                                                                                                                           |
 
 For anything that needs icons, the agent **MUST** read [references/icons.md](references/icons.md) before writing image URLs. For any other library, it **MUST** read [references/cdn-libraries.md](references/cdn-libraries.md).
 
