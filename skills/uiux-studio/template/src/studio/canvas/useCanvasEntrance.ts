@@ -15,7 +15,7 @@ export function useCanvasEntrance(stage: RefObject<HTMLDivElement | null>, ready
           y: 32,
           scale: 0.985,
           stagger: { amount: 0.3 },
-          clearProps: 'all',
+          clearProps: 'transform,opacity,visibility',
         })
         if (paths.length === 0) return
         timeline

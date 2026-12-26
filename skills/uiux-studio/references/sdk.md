@@ -97,6 +97,7 @@ export const icons = defineCanvas({
 - `devices`: `{ id, title, platform, App }[]`. All devices of one prototype share the state in `StateProvider`.
 - Leave out `platform` when the devices are on different platforms.
 - `App` must be `lazy(() => import('./App'))`, so that the screens load only when the prototype is opened.
+- Devices on a `browser` or `window` platform can be maximized to the browser window. The app then gets the window's size, so it must work at any width, not only at the listed resolutions. Render menus and dialogs inside the screen, not in a portal to `document.body`, or they stay hidden behind the maximized app.
 - `StateProvider` creates its store with `useState(createStore)`. Restart mounts it again, so a store at module level would keep the old state.
 
 ## Inside a component

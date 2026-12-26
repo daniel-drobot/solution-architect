@@ -47,6 +47,8 @@ It needs Node.js 22.18 or newer. `check:designs` loads every canvas and renders 
 
 The side navigation lists the canvases of the open section. The top bar sets the resolution, language, and theme for every frame.
 
+In a prototype, the button next to the title of a web or desktop app maximizes it to the browser window, at real size and without the canvas. The app keeps its state, and follows the window as you resize it. Press Esc to go back.
+
 ## Structure
 
 ```text
@@ -149,6 +151,7 @@ Every frame provides the project tokens as CSS variables. Use them through Tailw
 - Use Motion for anything tied to React state: enter and exit, layout changes, presses.
 - Use GSAP for sequences with several steps, drawn lines, and playback. In the studio, import it from `studio/motion/gsap.ts`, which registers the plugins.
 - One tool per element. Never animate the same property with both.
+- Moving a prototype to full window size uses the browser's own `animate`, because it leaves no styles behind.
 - Animate opacity and transforms. Never animate the React Flow node itself, because React Flow owns its position.
 - Respect reduced motion. Motion components inside the studio do so already. In studio code, wrap GSAP timelines in `withFullMotion`; in a project, use `gsap.matchMedia`.
 

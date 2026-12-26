@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
-import { createContext } from 'react'
-import { createDispatchHook, createSelectorHook, type ReactReduxContextValue } from 'react-redux'
+import { createDispatchHook, createSelectorHook } from 'react-redux'
 import { loadStudioState, saveStudioState } from './persistence'
+import { StudioStoreContext, type StudioRootState } from './storeContext'
 import { studioSlice, type StudioState } from './studioSlice'
 
 export const studioStore = configureStore({
@@ -12,11 +12,7 @@ export const studioStore = configureStore({
 
 studioStore.subscribe(() => saveStudioState(studioStore.getState().studio))
 
-type RootState = ReturnType<typeof studioStore.getState>
-
-export const StudioStoreContext = createContext<ReactReduxContextValue<RootState> | null>(null)
-
-const useRootSelector = createSelectorHook(StudioStoreContext).withTypes<RootState>()
+const useRootSelector = createSelectorHook(StudioStoreContext).withTypes<StudioRootState>()
 
 export const useStudioDispatch =
   createDispatchHook(StudioStoreContext).withTypes<typeof studioStore.dispatch>()

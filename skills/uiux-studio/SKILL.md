@@ -106,7 +106,7 @@ If the user asks for only one layer, build that layer and what it needs below it
 
 1. `npm run check` **MUST** pass. It covers formatting, lint, types, the build, and every canvas and story in each theme and language. It does not cover other resolutions, or the apps in a prototype. The agent **MUST NOT** silence a rule or remove a failing item to make it pass.
 2. The checks cannot see. If a browser is available, the agent **MUST** look at every canvas it changed, and at the smallest and largest resolution, the dark theme, and each language for at least the main screens. Each canvas has its own address, and the settings are in `localStorage`; the studio's README describes both, for use with a headless browser. Look for cut or overlapping text, content under the phone's bars, sideways scrolling, and weak hierarchy.
-3. Click through each prototype from start to end, including Restart and one error or empty case.
+3. Click through each prototype from start to end, including Restart and one error or empty case. Maximize web and desktop apps, and check that they use a wide window well.
 4. Judge the design as a critic would: is the main action obvious in a second, does the signature carry the screen, and is there anything to remove? Improve it once more before showing it.
 
 If no browser is available, the agent **MUST** say that nobody has looked at the design yet.
