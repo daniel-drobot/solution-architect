@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Agent action monitoring</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=block"
+    />
+    <style>
+      :root {
+        --ink: #1c1e21;
+        --muted: #6a6e73;
+        --rule: #c9ccd0;
+        --green: #3d7358;
+        --green-tint: #deede4;
+        --blue: #2c4f82;
+        --blue-tint: #e1e9f5;
+        --blue-rule: #8ba3c7;
+        --red: #a63a32;
+        --red-tint: #f6e0dc;
+      }
+      body {
+        margin: 0;
+        background: white;
+      }
+      svg {
+        display: block;
+        font-family: "Instrument Sans", sans-serif;
+      }
+      text {
+        fill: var(--ink);
+        font-size: 34px;
+      }
+      .title {
+        font-size: 43px;
+        font-weight: 600;
+      }
+      .heading {
+        font-size: 37px;
+        font-weight: 600;
+      }
+      .note {
+        fill: var(--muted);
+        font-size: 32px;
+      }
+      .credit {
+        fill: var(--muted);
+        font-size: 24px;
+      }
+      .item {
+        font-size: 33px;
+      }
+      .middle {
+        text-anchor: middle;
+      }
+      .blue {
+        fill: var(--blue);
+      }
+      .green {
+        fill: var(--green);
+      }
+      .red {
+        fill: var(--red);
+      }
+      .muted {
+        fill: var(--muted);
+      }
+      .line {
+        fill: none;
+        stroke-width: 3.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .run {
+        stroke: var(--green);
+        marker-end: url(#run-arrow);
+      }
+      .stop {
+        stroke: var(--red);
+        stroke-width: 3;
+        marker-end: url(#stop-arrow);
+      }
+      .review {
+        stroke: var(--blue);
+        stroke-width: 3;
+      }
+      .to {
+        marker-end: url(#review-arrow);
+      }
+      .copy {
+        stroke: var(--blue);
+        stroke-width: 3;
+        stroke-dasharray: 6 8;
+      }
+      .rule {
+        stroke: var(--rule);
+        stroke-width: 2;
+      }
+      .rule.accent {
+        stroke: var(--blue-rule);
+      }
+      .bracket {
+        fill: none;
+        stroke: var(--blue-rule);
+        stroke-width: 2;
+      }
+      .box {
+        fill: var(--green-tint);
+        stroke: var(--green);
+        stroke-width: 3;
+      }
+      .frame {
+        fill: none;
+        stroke: var(--green);
+        stroke-width: 3;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="1746" height="1230" viewBox="0 0 1746 1230">
+      <defs>
+        <marker
+          id="run-arrow"
+          viewBox="0 0 20 24"
+          refX="17"
+          refY="12"
+          markerWidth="20"
+          markerHeight="24"
+          markerUnits="userSpaceOnUse"
+          orient="auto"
+        >
+          <path class="line" d="M3 3L17 12L3 21" stroke="#3d7358" />
+        </marker>
+        <marker
+          id="stop-arrow"
+          viewBox="0 0 20 24"
+          refX="17"
+          refY="12"
+          markerWidth="20"
+          markerHeight="24"
+          markerUnits="userSpaceOnUse"
+          orient="auto"
+        >
+          <path class="line" d="M3 3L17 12L3 21" stroke="#a63a32" />
+        </marker>
+        <marker
+          id="review-arrow"
+          viewBox="0 0 20 24"
+          refX="17"
+          refY="12"
+          markerWidth="20"
+          markerHeight="24"
+          markerUnits="userSpaceOnUse"
+          orient="auto"
+        >
+          <path class="line" d="M3 3L17 12L3 21" stroke="#2c4f82" />
+        </marker>
+        <symbol id="document" viewBox="0 0 26 34">
+          <path
+            d="M3 0H15V11H26V31a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z"
+            fill="currentColor"
+          />
+          <path d="M17.500 0L26 8.500H17.500Z" fill="currentColor" />
+          <path d="M7 19H19M7 25H19" stroke="white" stroke-width="2" />
+        </symbol>
+        <symbol id="shield" viewBox="0 0 84 100">
+          <path
+            d="M42 3C54 11 67 16 80 18V50C80 73 63 89 42 97C21 89 4 73 4 50V18C17 16 30 11 42 3Z"
+            fill="#e1e9f5"
+            stroke="#2c4f82"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <path
+            class="line"
+            d="M26 51L37 63L59 38"
+            stroke="#2c4f82"
+            style="stroke-width: 3"
+          />
+        </symbol>
+        <symbol id="blocked" viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="26" fill="#f6e0dc" />
+          <path
+            class="line"
+            d="M17 17L35 35M35 17L17 35"
+            stroke="#a63a32"
+            style="stroke-width: 3"
+          />
+        </symbol>
+        <symbol id="reviewer" viewBox="0 0 92 90">
+          <rect
+            x="3"
+            y="3"
+            width="59"
+            height="46"
+            rx="12"
+            fill="white"
+            stroke="#2c4f82"
+            stroke-width="3"
+          />
+          <circle cx="22" cy="26" r="4.500" fill="#2c4f82" />
+          <circle cx="43" cy="26" r="4.500" fill="#2c4f82" />
+          <path
+            d="M72 69L87 84"
+            stroke="#2c4f82"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+          <circle
+            cx="60"
+            cy="57"
+            r="17"
+            fill="white"
+            stroke="#2c4f82"
+            stroke-width="3"
+          />
+        </symbol>
+        <symbol id="person" viewBox="0 0 42 48">
+          <circle
+            cx="21"
+            cy="13"
+            r="10.500"
+            fill="white"
+            stroke="#2c4f82"
+            stroke-width="3"
+          />
+          <path
+            d="M2 46C2 36 10 30 21 30S40 36 40 46Z"
+            fill="white"
+            stroke="#2c4f82"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+
+      <text class="title" x="54" y="74">
+        Blocking classifiers can block actions before they are run,
+      </text>
+      <text class="title" x="54" y="128">
+        and async monitoring reviews actions after the fact
+      </text>
+
+      <text class="heading" x="54" y="225">LLM inference</text>
+      <path class="rule" d="M54 248H315" />
+      <text class="heading blue" x="356" y="225">Blocking classifiers</text>
+      <path class="rule accent" d="M356 248H1008" />
+      <rect class="frame" x="1047" y="174" width="238" height="506" rx="12" />
+      <text class="heading middle" x="1166" y="225">Agent’s VM</text>
+      <text class="heading" x="1329" y="225">Internal systems</text>
+      <path class="rule" d="M1329 248H1692" />
+      <text class="note" x="1329" y="293">Traditional security</text>
+      <text class="note" x="1329" y="332">boundaries limit access.</text>
+
+      <rect class="box" x="55" y="408" width="114" height="88" rx="24" />
+      <circle cx="92" cy="452" r="9" fill="var(--green)" />
+      <circle cx="132" cy="452" r="9" fill="var(--green)" />
+      <text class="green middle" x="324" y="428">Proposed action</text>
+      <path class="line run" d="M180 452H474" />
+      <text class="middle" x="522" y="363">Internal API classifier</text>
+      <use href="#shield" x="480" y="402" width="84" height="100" />
+      <path class="line run" d="M573 452H807" />
+      <text class="middle" x="856" y="363">Auto-mode</text>
+      <use href="#shield" x="814" y="402" width="84" height="100" />
+      <path class="line run" d="M907 452H1101" />
+
+      <path class="line stop" d="M522 512V554" />
+      <use href="#blocked" x="496" y="564" width="52" height="52" />
+      <text class="red middle" x="522" y="656">Action blocked</text>
+      <path class="line stop" d="M856 512V554" />
+      <use href="#blocked" x="830" y="564" width="52" height="52" />
+      <text class="red middle" x="856" y="656">Action blocked</text>
+
+      <rect class="box" x="1113" y="409" width="107" height="86" rx="12" />
+      <path
+        class="line"
+        d="M1136 438L1154 453L1136 468M1169 470H1194"
+        stroke="var(--green)"
+        style="stroke-width: 3"
+      />
+      <text class="middle" x="1166" y="549">Action runs</text>
+      <text class="middle" x="1166" y="591">as root</text>
+
+      <path class="line run" d="M1231 452H1392" />
+      <path class="line run" d="M1290 452C1340 452 1325 382 1392 382" />
+      <path class="line run" d="M1290 452C1340 452 1325 522 1392 522" />
+      <image
+        href="https://api.iconify.design/ph/code-bold.svg?color=%233d7358"
+        x="1405"
+        y="360"
+        width="44"
+        height="44"
+      />
+      <text class="item" x="1465" y="393">Codebase</text>
+      <image
+        href="https://api.iconify.design/ph/gear-six-fill.svg?color=%233d7358"
+        x="1404"
+        y="429"
+        width="46"
+        height="46"
+      />
+      <text class="item" x="1465" y="463">Cluster</text>
+      <image
+        href="https://api.iconify.design/ph/chat-text.svg?color=%233d7358"
+        x="1404"
+        y="499"
+        width="46"
+        height="46"
+      />
+      <text class="item" x="1465" y="533">Slack</text>
+      <image
+        href="https://api.iconify.design/ph/lock-key.svg?color=%23909499"
+        x="1404"
+        y="569"
+        width="46"
+        height="46"
+      />
+      <text class="item" x="1465" y="603" style="fill: #7d8186">
+        Restricted data
+      </text>
+
+      <path class="line copy" d="M112 510V706" />
+      <use
+        href="#document"
+        x="94"
+        y="722"
+        width="36"
+        height="47"
+        color="#8aa3cb"
+      />
+      <text class="blue" x="150" y="756">Copy of API call</text>
+      <path class="line copy" d="M112 782V966Q112 1010 156 1010H166" />
+      <path class="line review to" d="M166 1010H181" />
+
+      <text class="heading blue" x="193" y="841">Async monitoring</text>
+      <path class="rule accent" d="M193 864H1692" />
+      <path
+        d="M203 894L1600 980V1041L203 1127Q193 1127 193 1117V904Q193 894 203 894Z"
+        fill="#edf1fa"
+      />
+      <g id="documents"></g>
+      <path class="line review to" d="M390 1010H682" />
+      <use href="#reviewer" x="495" y="984" width="92" height="90" />
+      <path class="line review to" d="M830 1010H1117" />
+      <use href="#reviewer" x="923" y="984" width="92" height="90" />
+      <path class="line review" d="M1232 1010H1325" />
+      <use href="#person" x="1332" y="986" width="42" height="48" />
+      <use href="#person" x="1379" y="986" width="42" height="48" />
+      <path class="line review to" d="M1428 1010H1578" />
+      <path
+        d="M1605 968H1676a16 16 0 0 1 16 16V1037a16 16 0 0 1-16 16H1633L1611 1071V1053H1605a16 16 0 0 1-16-16V984a16 16 0 0 1 16-16Z"
+        fill="var(--blue-tint)"
+        stroke="var(--blue)"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+      <use
+        href="#document"
+        x="1623"
+        y="988"
+        width="35"
+        height="46"
+        color="#2c4f82"
+      />
+
+      <path class="bracket" d="M480 1133V1146H1224V1133" />
+      <text class="middle" x="852" y="1193">Prompted LLMs filter actions</text>
+      <path class="bracket" d="M1319 1133V1146H1691V1133" />
+      <text class="middle" x="1505" y="1193">Human review</text>
+      <text class="credit" x="54" y="1191">Adapted from METR, CC BY</text>
+    </svg>
+
+    <script>
+      const stages = [
+        { x: 217, columns: 5, rows: 4, color: "#abbcdb" },
+        { x: 691, columns: 4, rows: 2, color: "#8aa3cb" },
+        { x: 1127, columns: 3, rows: 1, color: "#5c7bab" },
+      ];
+      const [stepX, stepY, width, height, centerY] = [
+        33.7, 43.7, 26, 34, 1010.5,
+      ];
+
+      const documents = document.getElementById("documents");
+      for (const { x, columns, rows, color } of stages) {
+        const top = centerY - ((rows - 1) * stepY + height) / 2;
+        for (let index = 0; index < columns * rows; index++) {
+          const icon = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "use",
+          );
+          const attributes = {
+            href: "#document",
+            x: x + (index % columns) * stepX,
+            y: top + Math.floor(index / columns) * stepY,
+            width,
+            height,
+            color,
+          };
+          for (const [name, value] of Object.entries(attributes))
+            icon.setAttribute(name, value);
+          documents.append(icon);
+        }
+      }
+    </script>
+  </body>
+</html>
