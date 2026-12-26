@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Infrastructure · {System name}</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block"
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #475569;
+        --boundary: #0078d4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: Inter, sans-serif;
+      }
+      .canvas {
+        position: relative;
+        width: 1180px;
+        height: 700px;
+        background: #f8fafc;
+      }
+      header {
+        position: absolute;
+        left: 36px;
+        top: 32px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .group,
+      .node {
+        position: absolute;
+        left: calc(var(--x) * 1px);
+        top: calc(var(--y) * 1px);
+        width: calc(var(--w, 190) * 1px);
+        height: calc(var(--h, 124) * 1px);
+      }
+      .group {
+        border: 1.5px dashed var(--c);
+      }
+      .group > span {
+        position: absolute;
+        right: 18px;
+        top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--c);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .group img {
+        height: 20px;
+      }
+      .node {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        text-align: center;
+      }
+      .node img {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 6px;
+        object-fit: contain;
+      }
+      .node b {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .node small {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #edges {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #edges path {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1.75;
+      }
+      #edges path.access {
+        stroke-dasharray: 6 5;
+      }
+      #edges circle {
+        fill: var(--line);
+      }
+      #edges text {
+        fill: var(--ink);
+        stroke: #f8fafc;
+        stroke-width: 6px;
+        paint-order: stroke;
+        font-size: 12.5px;
+        font-weight: 500;
+        text-anchor: middle;
+      }
+      .key {
+        position: absolute;
+        left: 36px;
+        bottom: 32px;
+        display: flex;
+        gap: 36px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 14px;
+      }
+      .key li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .key li::before {
+        content: "";
+        width: 34px;
+        border-top: 2px var(--style) var(--line);
+      }
+      .key .boundary::before {
+        height: 16px;
+        border: 1.5px dashed var(--c);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <header>
+        <h1>{System name} infrastructure</h1>
+        <p>{Environments that this diagram stands for}</p>
+      </header>
+      <section
+        class="group"
+        id="boundary"
+        style="--c: var(--boundary); --x: 312; --y: 130; --w: 832; --h: 222"
+      >
+        <span
+          ><img
+            src="https://api.iconify.design/lucide/cloud.svg?color=%230078d4"
+            alt=""
+          />{Account, resource group, or network}</span
+        >
+      </section>
+      <article class="node" id="end-users" style="--x: 40; --y: 184">
+        <img
+          src="https://api.iconify.design/lucide/users.svg?color=%23334155"
+          alt=""
+        /><b>{End users}</b><small>{Address}</small>
+      </article>
+      <article class="node" id="entry-point" style="--x: 330; --y: 184">
+        <img
+          src="https://api.iconify.design/lucide/globe.svg?color=%23334155"
+          alt=""
+        /><b>{Entry point}</b><small>{Purpose}</small>
+      </article>
+      <article class="node" id="application" style="--x: 620; --y: 184">
+        <img
+          src="https://api.iconify.design/lucide/server.svg?color=%23334155"
+          alt=""
+        /><b>{Application}</b><small>{Purpose}</small>
+      </article>
+      <article class="node" id="data-store" style="--x: 910; --y: 184">
+        <img
+          src="https://api.iconify.design/lucide/database.svg?color=%23334155"
+          alt=""
+        /><b>{Data store}</b><small>{Purpose}</small>
+      </article>
+      <article class="node" id="role" style="--x: 40; --y: 460">
+        <img
+          src="https://api.iconify.design/lucide/user-cog.svg?color=%23334155"
+          alt=""
+        /><b>{Role}</b><small>{Group name}</small>
+      </article>
+      <article class="node" id="identity-provider" style="--x: 330; --y: 460">
+        <img
+          src="https://api.iconify.design/lucide/key-round.svg?color=%23334155"
+          alt=""
+        /><b>{Identity provider}</b><small>{Purpose}</small>
+      </article>
+      <article class="node" id="pipeline" style="--x: 620; --y: 460">
+        <img
+          src="https://api.iconify.design/lucide/workflow.svg?color=%23334155"
+          alt=""
+        /><b>{CI/CD tool}</b><small>{Purpose}</small>
+      </article>
+      <article class="node" id="monitoring" style="--x: 910; --y: 460">
+        <img
+          src="https://api.iconify.design/lucide/chart-line.svg?color=%23334155"
+          alt=""
+        /><b>{Monitoring tool}</b><small>{Purpose}</small>
+      </article>
+
+      <ul class="key">
+        <li style="--style: solid">Traffic, data, or deployment</li>
+        <li style="--style: dashed">Team access</li>
+        <li class="boundary" style="--c: var(--boundary)">{Boundary type}</li>
+      </ul>
+      <svg id="edges">
+        <defs>
+          <marker
+            id="arrow"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path d="M0 0L10 5L0 10z" style="fill: var(--line); stroke: none" />
+          </marker>
+        </defs>
+      </svg>
+    </main>
+
+    <script>
+      const edges = [
+        {
+          from: "end-users.right",
+          to: "entry-point.left",
+          label: "{Protocol}",
+          at: [246, 222],
+        },
+        {
+          from: "entry-point.right",
+          to: "application.left",
+          label: "{Protocol}",
+          at: [570, 222],
+        },
+        {
+          from: "application.right",
+          to: "data-store.left",
+          label: "{Protocol}",
+          at: [860, 200],
+        },
+        {
+          from: "application.right",
+          to: "monitoring.left",
+          label: "{Telemetry}",
+          at: [860, 400],
+        },
+        {
+          from: "pipeline.top",
+          to: "application.bottom",
+          label: "{Deploys}",
+          at: [715, 400],
+        },
+        {
+          from: "role.right",
+          to: "identity-provider.left",
+          label: "{Signs in}",
+          at: [280, 498],
+          access: true,
+        },
+        {
+          from: "identity-provider.right",
+          to: "pipeline.left",
+          label: "{Permission}",
+          at: [570, 498],
+          access: true,
+        },
+      ];
+      const junctions = [[860, 222]];
+      const svg = document.getElementById("edges");
+      const anchor = (reference) => {
+        const [id, side] = reference.split(".");
+        const node = document.getElementById(id);
+        if (node.classList.contains("group")) {
+          const {
+            offsetLeft: x,
+            offsetTop: y,
+            offsetWidth: w,
+            offsetHeight: h,
+          } = node;
+          const sides = {
+            left: [x, y + h / 2],
+            right: [x + w, y + h / 2],
+            top: [x + w / 2, y],
+            bottom: [x + w / 2, y + h],
+          };
+          return {
+            point: sides[side],
+            horizontal: side === "left" || side === "right",
+          };
+        }
+        const icon = node.querySelector("img");
+        const gap = 10;
+        const cx = node.offsetLeft + node.offsetWidth / 2;
+        const cy = node.offsetTop + icon.offsetTop + icon.offsetHeight / 2;
+        const reach = icon.offsetWidth / 2 + gap;
+        const points = {
+          left: [cx - reach, cy],
+          right: [cx + reach, cy],
+          top: [cx, node.offsetTop - gap],
+          bottom: [cx, node.offsetTop + node.offsetHeight],
+        };
+        return {
+          point: points[side],
+          horizontal: side === "left" || side === "right",
+        };
+      };
+      const add = (name, attributes, text = "") => {
+        const element = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          name,
+        );
+        for (const [key, value] of Object.entries(attributes))
+          element.setAttribute(key, value);
+        element.textContent = text;
+        svg.append(element);
+      };
+      const route = (start, end) => {
+        const [x1, y1] = start.point;
+        const [x2, y2] = end.point;
+        if (start.horizontal && end.horizontal)
+          return `M${x1} ${y1}H${(x1 + x2) / 2}V${y2}H${x2}`;
+        if (!start.horizontal && !end.horizontal)
+          return `M${x1} ${y1}V${(y1 + y2) / 2}H${x2}V${y2}`;
+        return start.horizontal
+          ? `M${x1} ${y1}H${x2}V${y2}`
+          : `M${x1} ${y1}V${y2}H${x2}`;
+      };
+
+      for (const { from, to, access } of edges)
+        add("path", {
+          d: route(anchor(from), anchor(to)),
+          class: access ? "access" : "flow",
+          "marker-end": "url(#arrow)",
+        });
+      for (const [cx, cy] of junctions) add("circle", { cx, cy, r: 4 });
+      for (const { label, at } of edges)
+        if (label) add("text", { x: at[0], y: at[1] + 4 }, label);
+    </script>
+  </body>
+</html>

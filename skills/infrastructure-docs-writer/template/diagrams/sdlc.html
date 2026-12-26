@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SDLC · {System name}</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1360"
+      height="700"
+      viewBox="0 0 1360 700"
+      role="img"
+      aria-labelledby="title"
+    >
+      <title id="title">
+        Path of a work item of {System name} from request to release
+      </title>
+      <style>
+        text {
+          font-family: Arial, sans-serif;
+          fill: #18334a;
+          text-anchor: middle;
+          font-size: 18px;
+        }
+        .label {
+          font-size: 16px;
+          font-weight: bold;
+          letter-spacing: 1px;
+        }
+        .name {
+          font-size: 24px;
+          font-weight: bold;
+        }
+        .focus text {
+          fill: white;
+        }
+        .action {
+          font-weight: bold;
+          fill: #006c62;
+        }
+      </style>
+      <rect width="1360" height="700" fill="#ffffff" />
+      <text
+        x="52"
+        y="52"
+        style="text-anchor: start; font-size: 26px; font-weight: bold"
+      >
+        SDLC · {System name}
+      </text>
+      <text
+        x="1308"
+        y="52"
+        class="label"
+        style="text-anchor: end; fill: #006c62"
+      >
+        SDLC
+      </text>
+      <path d="M52 80H1308" stroke="#bccdd7" />
+
+      <g transform="translate(52 140)" class="external">
+        <rect width="296" height="154" rx="12" fill="#e9eff4" />
+        <text x="148" y="42" class="label">{STAKEHOLDER}</text>
+        <text x="148" y="84" class="name">{Request}</text>
+        <text x="148" y="120">{Where it is recorded}</text>
+      </g>
+      <g transform="translate(348 217)">
+        <path d="M0 0H170" stroke="#007b70" stroke-width="3" />
+        <path d="M166 -8L182 0L166 8Z" fill="#007b70" />
+        <text x="92" y="-18" class="action">{Goes to}</text>
+      </g>
+      <g transform="translate(532 140)" class="focus">
+        <rect width="296" height="154" rx="12" fill="#124668" />
+        <text x="148" y="42" class="label">{ROLE}</text>
+        <text x="148" y="84" class="name">{Plan}</text>
+        <text x="148" y="120">{Ready work item}</text>
+      </g>
+      <g transform="translate(828 217)">
+        <path d="M0 0H170" stroke="#007b70" stroke-width="3" />
+        <path d="M166 -8L182 0L166 8Z" fill="#007b70" />
+        <text x="92" y="-18" class="action">{Assigned to}</text>
+      </g>
+      <g transform="translate(1012 140)" class="focus">
+        <rect width="296" height="154" rx="12" fill="#124668" />
+        <text x="148" y="42" class="label">{ROLE}</text>
+        <text x="148" y="84" class="name">{Develop}</text>
+        <text x="148" y="120">{Pull request}</text>
+      </g>
+      <g>
+        <path
+          d="M1160 294V342H200V374"
+          stroke="#007b70"
+          stroke-width="3"
+          fill="none"
+        />
+        <path d="M192 370L200 386L208 370Z" fill="#007b70" />
+        <text x="680" y="330" class="action">{Ready for review}</text>
+      </g>
+      <g transform="translate(52 390)" class="focus">
+        <rect width="296" height="154" rx="12" fill="#124668" />
+        <text x="148" y="42" class="label">{ROLE}</text>
+        <text x="148" y="84" class="name">{Review}</text>
+        <text x="148" y="120">{Approved change}</text>
+      </g>
+      <g transform="translate(348 467)">
+        <path d="M0 0H170" stroke="#007b70" stroke-width="3" />
+        <path d="M166 -8L182 0L166 8Z" fill="#007b70" />
+        <text x="92" y="-18" class="action">{Merged}</text>
+      </g>
+      <g transform="translate(532 390)" class="focus">
+        <rect width="296" height="154" rx="12" fill="#124668" />
+        <text x="148" y="42" class="label">{ROLE}</text>
+        <text x="148" y="84" class="name">{Test}</text>
+        <text x="148" y="120">{Accepted change}</text>
+      </g>
+      <g transform="translate(828 467)">
+        <path d="M0 0H170" stroke="#007b70" stroke-width="3" />
+        <path d="M166 -8L182 0L166 8Z" fill="#007b70" />
+        <text x="92" y="-18" class="action">{Released}</text>
+      </g>
+      <g transform="translate(1012 390)" class="system">
+        <rect width="296" height="154" rx="12" fill="#ddf4ef" />
+        <text x="148" y="42" class="label">RESULT</text>
+        <text x="148" y="84" class="name">{Release}</text>
+        <text x="148" y="120">{Who receives it}</text>
+      </g>
+      <rect x="52" y="644" width="18" height="18" rx="4" fill="#e9eff4" />
+      <text x="82" y="660" style="text-anchor: start">Request or decision</text>
+      <rect x="303" y="644" width="18" height="18" rx="4" fill="#124668" />
+      <text x="333" y="660" style="text-anchor: start">Stage</text>
+      <rect x="428" y="644" width="18" height="18" rx="4" fill="#ddf4ef" />
+      <text x="458" y="660" style="text-anchor: start">Result</text>
+      <path
+        d="M562 653h42m-10 -7l10 7l-10 7"
+        stroke="#007b70"
+        stroke-width="3"
+        fill="none"
+      />
+      <text x="618" y="660" style="text-anchor: start">Next step</text>
+      <g>
+        <path
+          d="M680 544V590H1334V217H1324"
+          stroke="#007b70"
+          stroke-width="3"
+          stroke-dasharray="8 6"
+          fill="none"
+        />
+        <path d="M1326 209L1310 217L1326 225Z" fill="#007b70" />
+        <text x="1000" y="578" class="action">{Fails the test}</text>
+      </g>
+      <path
+        d="M752 653h42m-10 -7l10 7l-10 7"
+        stroke="#007b70"
+        stroke-width="3"
+        stroke-dasharray="8 6"
+        fill="none"
+      />
+      <text x="808" y="660" style="text-anchor: start">Sent back</text>
+    </svg>
+  </body>
+</html>
