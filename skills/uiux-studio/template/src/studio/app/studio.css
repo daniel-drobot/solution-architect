@@ -1,0 +1,111 @@
+@import 'tailwindcss' source('../..');
+@import '@xyflow/react/dist/base.css' layer(components);
+
+@custom-variant dark (&:where([data-studio-theme='dark'], [data-studio-theme='dark'] *));
+
+@theme inline {
+  --color-studio-chrome: var(--studio-chrome);
+  --color-studio-canvas: var(--studio-canvas);
+  --color-studio-panel: var(--studio-panel);
+  --color-studio-hover: var(--studio-hover);
+  --color-studio-line: var(--studio-line);
+  --color-studio-line-strong: var(--studio-line-strong);
+  --color-studio-ink: var(--studio-ink);
+  --color-studio-muted: var(--studio-muted);
+  --color-studio-on-ink: var(--studio-on-ink);
+  --color-studio-mark: var(--studio-mark);
+  --color-studio-mark-soft: var(--studio-mark-soft);
+  --color-studio-on-mark: var(--studio-on-mark);
+  --color-studio-pencil: var(--studio-pencil);
+  --color-studio-danger: var(--studio-danger);
+  --shadow-studio-control: var(--studio-shadow-control);
+  --shadow-studio-frame: var(--studio-shadow-frame);
+  --shadow-studio-float: var(--studio-shadow-float);
+  --shadow-studio-device: var(--studio-shadow-device);
+  --font-studio: 'Mona Sans Variable', system-ui, sans-serif;
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.125rem;
+}
+
+@layer base {
+  [data-studio-theme='light'] {
+    color-scheme: light;
+    --studio-chrome: #f7f8f8;
+    --studio-canvas: #e8ebec;
+    --studio-panel: #ffffff;
+    --studio-hover: rgb(18 28 34 / 6%);
+    --studio-line: rgb(18 28 34 / 11%);
+    --studio-line-strong: #a3acb1;
+    --studio-ink: #16181a;
+    --studio-muted: #596268;
+    --studio-on-ink: #ffffff;
+    --studio-mark: #08789e;
+    --studio-mark-soft: #d9eff7;
+    --studio-on-mark: #ffffff;
+    --studio-pencil: #7cc4de;
+    --studio-danger: #b8322a;
+    --studio-dots: #c9d0d3;
+    --studio-mask: rgb(232 235 236 / 72%);
+    --studio-shadow-control: 0 0 0 1px rgb(18 28 34 / 8%), 0 1px 2px rgb(18 28 34 / 10%);
+    --studio-shadow-frame: 0 0 0 1px rgb(18 28 34 / 7%), 0 1px 3px rgb(18 28 34 / 6%);
+    --studio-shadow-float: 0 0 0 1px rgb(18 28 34 / 8%), 0 12px 32px -8px rgb(18 28 34 / 22%);
+    --studio-shadow-device: 0 0 0 1px rgb(18 28 34 / 12%), 0 40px 80px -24px rgb(18 28 34 / 34%);
+  }
+
+  [data-studio-theme='dark'] {
+    color-scheme: dark;
+    --studio-chrome: #1a1c1e;
+    --studio-canvas: #101213;
+    --studio-panel: #24272a;
+    --studio-hover: rgb(226 240 247 / 8%);
+    --studio-line: rgb(226 240 247 / 12%);
+    --studio-line-strong: #69737a;
+    --studio-ink: #eff1f2;
+    --studio-muted: #a0a9af;
+    --studio-on-ink: #16181a;
+    --studio-mark: #7fd0ec;
+    --studio-mark-soft: #17353f;
+    --studio-on-mark: #06212b;
+    --studio-pencil: #3f7f97;
+    --studio-danger: #ff9c93;
+    --studio-dots: #2b3033;
+    --studio-mask: rgb(16 18 19 / 72%);
+    --studio-shadow-control: 0 0 0 1px rgb(226 240 247 / 10%), 0 1px 2px rgb(0 0 0 / 40%);
+    --studio-shadow-frame: 0 0 0 1px rgb(226 240 247 / 9%), 0 1px 3px rgb(0 0 0 / 30%);
+    --studio-shadow-float: 0 0 0 1px rgb(226 240 247 / 12%), 0 16px 40px -8px rgb(0 0 0 / 70%);
+    --studio-shadow-device: 0 0 0 1px rgb(226 240 247 / 14%), 0 40px 80px -24px rgb(0 0 0 / 80%);
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :where([data-studio-theme]) :focus-visible {
+    outline: 2px solid var(--studio-mark);
+    outline-offset: 2px;
+  }
+
+  :where([data-preview]) {
+    line-height: 1.5;
+    font-size: 1rem;
+  }
+}
+
+@layer components {
+  [data-canvas-stage] {
+    --xy-background-color: var(--studio-canvas);
+    --xy-minimap-background-color: var(--studio-panel);
+    --xy-minimap-node-background-color: var(--studio-line-strong);
+    --xy-minimap-mask-background-color: var(--studio-mask);
+    --xy-attribution-background-color: transparent;
+  }
+
+  [data-canvas-stage] .react-flow__attribution,
+  [data-canvas-stage] .react-flow__attribution a {
+    color: var(--studio-muted);
+  }
+}

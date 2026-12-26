@@ -2,7 +2,7 @@
 
 # Solution Architect
 
-**Agent skills that turn project knowledge into requirements, architecture, and infrastructure documentation, with rendered diagrams.**
+**Agent skills that turn project knowledge into requirements, architecture, and infrastructure documentation with rendered diagrams, and into UI designs and prototypes.**
 
 [![Version](https://img.shields.io/badge/version-0.1.0-2563eb)](Cargo.toml)
 [![Rust](https://img.shields.io/badge/rust-1.100%2B-b7410e?logo=rust&logoColor=white)](rust-toolchain.toml)
@@ -21,11 +21,13 @@
 | [`adr-docs-writer`](skills/adr-docs-writer/SKILL.md)                       | Architecture Decision Records                                                        | Available |
 | [`infrastructure-docs-writer`](skills/infrastructure-docs-writer/SKILL.md) | Cloud resources, roles and access, CI/CD, observability, and SDLC                    | Available |
 | [`docs-renderer`](skills/docs-renderer/SKILL.md)                           | Diagrams, slide decks, charts, and printable documents                               | Available |
+| [`uiux-studio`](skills/uiux-studio/SKILL.md)                               | Design system, UI kit, screens, and clickable prototypes on a Figma-like canvas      | Available |
 | `system-designer`                                                          | To be defined                                                                        | Planned   |
-| `uiux-designer`                                                            | To be defined                                                                        | Planned   |
 | `milestones-writer`                                                        | To be defined                                                                        | Planned   |
 
 ### Requirements
+
+For diagrams, with `docs-renderer`:
 
 - Chrome, Chromium, Edge, or a Playwright Chromium. The tool detects an installed browser; to choose one, use `--browser` or set `DOCS_RENDERER_BROWSER`.
 - One of the prebuilt binaries in [`skills/docs-renderer/bin`](skills/docs-renderer/bin):
@@ -36,6 +38,8 @@
 | Linux, x86-64                | `docs_renderer-linux-x86_64` |
 | Linux, ARM64                 | `docs_renderer-linux-arm64`  |
 | Windows, x86-64              | `docs_renderer-windows.exe`  |
+
+For designs, with `uiux-studio`: [Node.js](https://nodejs.org) 22.18 or newer.
 
 ## Development
 
