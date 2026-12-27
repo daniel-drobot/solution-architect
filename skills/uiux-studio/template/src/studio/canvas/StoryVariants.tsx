@@ -23,7 +23,11 @@ export function StoryVariants({ story, environment, foundation }: StoryVariantsP
       {story.description && <p className="max-w-prose text-studio-muted">{story.description}</p>}
       <div className={`flex gap-6 ${stacked ? 'flex-col' : 'flex-wrap items-start'}`}>
         {Object.entries(story.variants).map(([name, render]) => (
-          <section key={name} className={`grid min-w-0 gap-2 ${stacked ? '' : 'only:flex-1'}`}>
+          <section
+            key={name}
+            data-variant={name === 'default' ? undefined : name}
+            className={`grid min-w-0 gap-2 ${stacked ? '' : 'only:flex-1'}`}
+          >
             {name !== 'default' && <h3 className="text-xs text-studio-muted">{name}</h3>}
             {foundation ? (
               render()

@@ -3,20 +3,38 @@ import { memo } from 'react'
 import { PreviewSurface } from '../preview/PreviewSurface'
 import { StoryContent } from '../preview/StoryContent'
 import { usePreviewEnvironment } from '../preview/usePreviewEnvironment'
-import { isFoundation } from '../registry/stories'
+import { isFoundation, screenPath } from '../registry/stories'
+import { ComponentOutline } from '../selection/ComponentOutline'
+import { useComponentPicker } from '../selection/useComponentPicker'
 import { ErrorBoundary } from './ErrorBoundary'
 import { FrameHeader } from './FrameHeader'
 import type { FrameNode } from './nodes'
 import { SelectionMarks } from './SelectionMarks'
 import { StoryVariants } from './StoryVariants'
 
-export const StoryFrame = memo(function StoryFrame({ data, selected }: NodeProps<FrameNode>) {
+export const StoryFrame = memo(function StoryFrame({ id, data, selected }: NodeProps<FrameNode>) {
   const environment = usePreviewEnvironment(data.platform)
   const { story, state } = data
+  const { current, candidate, handlers } = useComponentPicker({
+    nodeId: id,
+    selected,
+    screenPath: screenPath(data.ref, story),
+  })
+  const outlines = (
+    <>
+      {candidate && <ComponentOutline instance={candidate} tone="hovered" />}
+      {current && <ComponentOutline instance={current} tone="selected" />}
+    </>
+  )
 
   if (story.kind === 'component') {
     return (
-      <article data-frame data-selected={selected} className="group/frame relative rounded-2xl">
+      <article
+        {...handlers}
+        data-frame
+        data-selected={selected}
+        className="group/frame relative rounded-2xl"
+      >
         <FrameHeader title={story.title} />
         <div className="nodrag nopan">
           <StoryVariants
@@ -25,7 +43,8 @@ export const StoryFrame = memo(function StoryFrame({ data, selected }: NodeProps
             foundation={isFoundation(data.ref)}
           />
         </div>
-        {selected && <SelectionMarks />}
+        {selected && !current && <SelectionMarks />}
+        {outlines}
       </article>
     )
   }
@@ -33,7 +52,7 @@ export const StoryFrame = memo(function StoryFrame({ data, selected }: NodeProps
   const { width, height } = environment.resolution
   const render = state === undefined ? undefined : story.states[state]
   return (
-    <article data-frame data-selected={selected} className="group/frame relative">
+    <article {...handlers} data-frame data-selected={selected} className="group/frame relative">
       <FrameHeader title={story.title} detail={state} />
       <Handle
         type="target"
@@ -54,7 +73,8 @@ export const StoryFrame = memo(function StoryFrame({ data, selected }: NodeProps
         className="invisible"
         style={{ top: height / 2 }}
       />
-      {selected && <SelectionMarks size={`${width} × ${height}`} />}
+      {selected && !current && <SelectionMarks size={`${width} × ${height}`} />}
+      {outlines}
     </article>
   )
 })

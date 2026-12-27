@@ -15,6 +15,9 @@ export const isFoundation = (ref: string) => ref in foundationStories
 
 export const sourcePath = (ref: string) => `${PROJECT_ROOT.slice(1)}${ref}.tsx`
 
+export const screenPath = (ref: string, story: Story) =>
+  story.kind === 'screen' ? sourcePath(ref) : undefined
+
 async function loadStory(ref: string): Promise<Story> {
   const foundation = foundationStories[ref]
   if (foundation) return foundation

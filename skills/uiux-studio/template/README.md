@@ -61,6 +61,7 @@ src/
 │   ├── empty/           Sections that have no canvases yet
 │   ├── ui/              Buttons, menus, and tooltips used by the studio
 │   ├── motion/          GSAP setup and shared Motion transitions
+│   ├── selection/       Finds and outlines the component under the pointer
 │   ├── preview/         Applies tokens, language, and resolution to a frame
 │   ├── registry/        Finds the project, canvases, stories, and prototypes
 │   ├── specimens/       Design System canvases, built from tokens
@@ -99,10 +100,13 @@ export const project = defineProject({
 ## Design with an agent
 
 1. In an empty section, choose **Copy prompt for agent**, paste it into your agent, and finish the sentence.
-2. To change a design, select its frame and choose **Copy reference for agent**. It copies the file path, state, platform, resolution, theme, language, and canvas.
+2. To change a design, click its frame and choose **Copy reference for agent**. It copies the file path, state, platform, resolution, theme, language, and canvas.
+   To change one component, click it inside the selected frame, or double-click it at any time. The panel shows its file, its place in the screen, and its text and simple props, and the same button copies a reference to that component. The names above the details select the components around it.
 3. The canvas updates when the agent saves the file.
 
 Every canvas has its own address: `/ui-kit/<id>`, `/design/<id>`, or `/prototype/<id>`. Resolution, language, and theme are saved in the browser under the `localStorage` key `uiux-studio:<project name>`.
+
+The studio knows where a component comes from because `scripts/tag-components.ts` adds the file path to every component declared at the top level of a `.tsx` file in `src/project`. Prototypes stay fully clickable, so components are selected on the canvases of UI Kit and Design.
 
 The studio has no chat box of its own. The agent runs in your editor or terminal.
 

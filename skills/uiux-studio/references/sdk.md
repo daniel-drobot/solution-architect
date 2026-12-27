@@ -63,6 +63,8 @@ export default defineScreen({
 - State names appear next to the screen title above the frame. Keep them to about 12 characters, or they are cut on phone canvases.
 - `usage` of a type style is also its sample text in Design System, so keep it to two or three words for large sizes.
 
+- Declare components at the top level of their file, as `function Name` or `const Name = memo(…)`. The studio can then select them on the canvas and copy a reference to them.
+
 ## Canvases
 
 `defineCanvas({ id, section, platform, group, title, order, rows, links })`

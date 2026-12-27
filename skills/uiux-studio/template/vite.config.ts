@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { tagComponents } from './scripts/tag-components.ts'
 
 const fromRoot = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
@@ -25,7 +26,7 @@ const rescanNewProjectFiles = (): Plugin => ({
 })
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), rescanNewProjectFiles()],
+  plugins: [tagComponents(projectDirectory), react(), tailwindcss(), rescanNewProjectFiles()],
   build: { chunkSizeWarningLimit: 2000 },
   resolve: {
     alias: {

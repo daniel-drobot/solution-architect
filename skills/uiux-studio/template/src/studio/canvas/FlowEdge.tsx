@@ -15,7 +15,7 @@ export function FlowEdge(props: EdgeProps) {
       <EdgeLabelRenderer>
         <span
           data-flow-label
-          className="absolute"
+          className="absolute z-1001"
           style={{
             transform: `translate(-100%, -50%) translate(${props.targetX}px, ${props.targetY}px)`,
           }}
@@ -32,7 +32,7 @@ export function FlowEdge(props: EdgeProps) {
         </span>
         <span
           data-flow-label
-          className="absolute"
+          className="absolute z-1001"
           style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}
         >
           <span className="block max-w-24 scale-(--studio-label-scale) rounded-lg bg-studio-mark px-2 py-1 text-center text-xs font-medium text-balance text-studio-on-mark">
