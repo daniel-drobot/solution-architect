@@ -3,6 +3,9 @@ import { LayoutGrid, Maximize, Minus, Plus } from 'lucide-react'
 import { useCallback, useEffect } from 'react'
 import { IconButton } from '../ui/IconButton'
 import { Tooltip } from '../ui/Tooltip'
+import { useComponentSelection } from '../selection/ComponentSelection'
+import { isShortcut } from './shortcuts'
+import { ToolSwitch } from './ToolSwitch'
 import { fitOptions } from './viewport'
 
 const ZOOM_DURATION = 240
@@ -12,12 +15,10 @@ export interface CanvasControlsProps {
   maxFitZoom: number
 }
 
-const isEditable = (target: EventTarget | null) =>
-  target instanceof HTMLElement && target.closest('input, textarea, select') !== null
-
 export function CanvasControls({ onResetLayout, maxFitZoom }: CanvasControlsProps) {
   const { zoomIn, zoomOut, zoomTo, fitView } = useReactFlow()
   const { zoom } = useViewport()
+  const { selecting, changeTool } = useComponentSelection()
 
   const fit = useCallback(
     () => void fitView({ ...fitOptions, maxZoom: maxFitZoom, duration: ZOOM_DURATION }),
@@ -26,7 +27,7 @@ export function CanvasControls({ onResetLayout, maxFitZoom }: CanvasControlsProp
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (isEditable(event.target) || event.metaKey || event.ctrlKey || event.altKey) return
+      if (!isShortcut(event)) return
       if (event.key === '+' || event.key === '=') void zoomIn({ duration: ZOOM_DURATION })
       else if (event.key === '-') void zoomOut({ duration: ZOOM_DURATION })
       else if (event.key === '0') void zoomTo(1, { duration: ZOOM_DURATION })
@@ -41,6 +42,12 @@ export function CanvasControls({ onResetLayout, maxFitZoom }: CanvasControlsProp
       position="bottom-center"
       className="flex items-center gap-0.5 rounded-xl bg-studio-panel p-1 text-ui shadow-studio-float"
     >
+      {changeTool && (
+        <>
+          <ToolSwitch tool={selecting ? 'select' : 'interact'} onChange={changeTool} />
+          <span aria-hidden className="mx-1 h-4 w-px bg-studio-line" />
+        </>
+      )}
       <IconButton
         label="Zoom out"
         shortcut="-"

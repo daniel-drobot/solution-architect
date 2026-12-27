@@ -1,5 +1,4 @@
 import { X } from 'lucide-react'
-import { sourcePath } from '../registry/stories'
 import type { ComponentInstance } from '../selection/componentTree'
 import { useComponentSelection, type PickedComponent } from '../selection/ComponentSelection'
 import { plainProps, textOf } from '../selection/describeInstance'
@@ -9,20 +8,25 @@ import { ComponentTrail } from './ComponentTrail'
 import { FactList } from './FactList'
 import { FilePath } from './FilePath'
 import { InspectorCard } from './InspectorCard'
-import type { FrameNode } from './nodes'
-import { describeFacts, useFrameFacts } from './useFrameFacts'
+import { describeFacts, useFrameFacts, type FrameContext } from './useFrameFacts'
 
-export interface ComponentInspectorProps {
-  node: FrameNode
-  picked: PickedComponent
-  chain: ComponentInstance[]
-  instance: ComponentInstance
+export interface InspectedFrame extends FrameContext {
+  title: string
+  path: string
 }
 
-export function ComponentInspector({ node, picked, chain, instance }: ComponentInspectorProps) {
+export interface ComponentInspectorProps {
+  frame: InspectedFrame
+  picked: PickedComponent
+  chain: ComponentInstance[]
+}
+
+export function ComponentInspector({ frame, picked, chain }: ComponentInspectorProps) {
   const { pick } = useComponentSelection()
-  const { context } = useFrameFacts(node)
-  const { ref, story } = node.data
+  const { context } = useFrameFacts(frame)
+  const instance = chain[picked.depth]
+  if (!instance) return null
+
   const { name, path } = instance.source
   const text = textOf(instance)
   const variant = picked.element.closest<HTMLElement>('[data-variant]')?.dataset.variant
@@ -31,11 +35,10 @@ export function ComponentInspector({ node, picked, chain, instance }: ComponentI
     ...(text ? [{ name: 'Text', value: `“${text}”` }] : []),
     ...plainProps(instance),
   ]
-  const isStoryItself = path === sourcePath(ref)
   const reference = [
     `${path}: ${name} (component)`,
     ...describeFacts(facts),
-    ...(isStoryItself ? [] : [`inside: ${sourcePath(ref)}`]),
+    ...(path === frame.path ? [] : [`inside: ${frame.path}`]),
     ...context,
   ].join(', ')
 
@@ -45,11 +48,11 @@ export function ComponentInspector({ node, picked, chain, instance }: ComponentI
       title={name}
       subtitle={<FilePath path={path} />}
       action={
-        <IconButton label="Back to frame" align="end" icon={X} onClick={() => pick(undefined)} />
+        <IconButton label="Clear component" align="end" icon={X} onClick={() => pick(undefined)} />
       }
     >
       <ComponentTrail
-        frameTitle={story.title}
+        frameTitle={frame.title}
         names={chain.map(({ source }) => source.name)}
         depth={picked.depth}
         onSelect={(depth) => pick(depth === undefined ? undefined : { ...picked, depth })}

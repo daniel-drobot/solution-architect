@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import type { PrototypeDefinition } from '../sdk'
+import { ComponentSelectionContext } from '../selection/ComponentSelection'
+import { useCanvasSelection } from '../selection/useCanvasSelection'
 import { componentSpacing } from './arrange'
 import { CanvasStage } from './CanvasStage'
+import { DeviceSelection } from './DeviceSelection'
 import { createDeviceNodes } from './nodes'
 import { PrototypeBar } from './PrototypeBar'
 import { useArrangedNodes } from './useArrangedNodes'
@@ -18,10 +21,18 @@ function PrototypeStage({
     () => createDeviceNodes(prototype),
     componentSpacing,
   )
+  const selection = useCanvasSelection('prototype')
   return (
-    <CanvasStage label={`${prototype.title} prototype`} nodes={nodes} onNodesChange={onNodesChange}>
-      <PrototypeBar hint={prototype.hint} onRestart={onRestart} />
-    </CanvasStage>
+    <ComponentSelectionContext value={selection}>
+      <CanvasStage
+        label={`${prototype.title} prototype`}
+        nodes={nodes}
+        onNodesChange={onNodesChange}
+      >
+        <PrototypeBar hint={prototype.hint} onRestart={onRestart} />
+        <DeviceSelection devices={prototype.devices} />
+      </CanvasStage>
+    </ComponentSelectionContext>
   )
 }
 

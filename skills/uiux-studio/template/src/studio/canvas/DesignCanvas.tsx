@@ -1,13 +1,14 @@
-import { use, useMemo, useState } from 'react'
-import { loadCanvas } from '../registry/stories'
+import { use, useState } from 'react'
+import { isFoundation, loadCanvas } from '../registry/stories'
 import type { CanvasDefinition } from '../sdk'
-import { ComponentSelectionContext, type PickedComponent } from '../selection/ComponentSelection'
+import { ComponentSelectionContext } from '../selection/ComponentSelection'
+import { useCanvasSelection } from '../selection/useCanvasSelection'
 import { useStudio, useStudioDispatch } from '../store/store'
 import { studioActions } from '../store/studioSlice'
 import { componentSpacing, flowSpacing, screenSpacing } from './arrange'
 import { CanvasStage } from './CanvasStage'
+import { FrameSelection } from './FrameSelection'
 import { createCanvasEdges, createCanvasNodes, type FrameNode, type StudioNode } from './nodes'
-import { SelectionPanel } from './SelectionPanel'
 import { useArrangedNodes } from './useArrangedNodes'
 
 const noPositions = {}
@@ -32,8 +33,8 @@ export function DesignCanvas({ definition }: { definition: CanvasDefinition }) {
     isWide ? wideSpacing : componentSpacing,
   )
   const selected = nodes.find(isSelectedFrame)
-  const [picked, pick] = useState<PickedComponent>()
-  const selection = useMemo(() => ({ picked, pick }), [picked])
+  const hasProjectStories = [...canvas.stories.keys()].some((ref) => !isFoundation(ref))
+  const selection = useCanvasSelection('canvas', hasProjectStories)
 
   return (
     <ComponentSelectionContext value={selection}>
@@ -57,7 +58,7 @@ export function DesignCanvas({ definition }: { definition: CanvasDefinition }) {
           resetLayout()
         }}
       >
-        <SelectionPanel node={selected} />
+        <FrameSelection node={selected} />
       </CanvasStage>
     </ComponentSelectionContext>
   )

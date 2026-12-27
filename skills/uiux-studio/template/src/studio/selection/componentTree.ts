@@ -47,7 +47,8 @@ function outerElements(fiber: Fiber): Element[] {
 
 export function componentsAt(element: Element, screenPath?: string): ComponentInstance[] {
   const chain: ComponentInstance[] = []
-  for (let fiber = fiberOf(element); fiber; fiber = fiber.return) {
+  const preview = element.closest('[data-preview]')
+  for (let fiber = fiberOf(element); fiber && fiber.stateNode !== preview; fiber = fiber.return) {
     const source = sourceOf(fiber)
     if (source && source.path !== screenPath) {
       chain.unshift({ source, props: fiber.memoizedProps ?? {}, elements: outerElements(fiber) })

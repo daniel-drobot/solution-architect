@@ -4,19 +4,25 @@ import type { PrototypeDevice } from '../sdk'
 import type { PreviewEnvironment } from '../sdk/preview'
 import { ErrorBoundary } from './ErrorBoundary'
 
-export interface DeviceAppProps {
+export interface DeviceProps {
   device: PrototypeDevice
   environment: PreviewEnvironment
 }
 
-export function DeviceApp({ device, environment }: DeviceAppProps) {
+export interface DeviceAppProps extends DeviceProps {
+  inert: boolean
+}
+
+export function DeviceApp({ device, environment, inert }: DeviceAppProps) {
   return (
-    <ErrorBoundary label={device.title}>
-      <PreviewSurface environment={environment} mode="device">
-        <Suspense fallback={null}>
-          <device.App deviceId={device.id} />
-        </Suspense>
-      </PreviewSurface>
-    </ErrorBoundary>
+    <div inert={inert}>
+      <ErrorBoundary label={device.title}>
+        <PreviewSurface environment={environment} mode="device">
+          <Suspense fallback={null}>
+            <device.App deviceId={device.id} />
+          </Suspense>
+        </PreviewSurface>
+      </ErrorBoundary>
+    </div>
   )
 }

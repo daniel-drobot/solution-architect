@@ -12,7 +12,7 @@ import { fitOptions } from './viewport'
 
 export function Inspector({ node }: { node: FrameNode }) {
   const { fitView } = useReactFlow()
-  const { facts, context } = useFrameFacts(node)
+  const { facts, context } = useFrameFacts(node.data)
   const { ref, story } = node.data
   const foundation = isFoundation(ref)
   const path = sourcePath(ref)
@@ -39,7 +39,7 @@ export function Inspector({ node }: { node: FrameNode }) {
           <FactList facts={facts} />
           <CopyButton key={reference} label="Copy reference for agent" text={reference} />
           <p className="px-1 text-xs text-studio-muted">
-            Click inside the frame to select a component.
+            Click a component in the frame to select it.
           </p>
         </>
       )}

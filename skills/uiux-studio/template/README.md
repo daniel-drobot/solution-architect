@@ -47,6 +47,15 @@ It needs Node.js 22.18 or newer. `check:designs` loads every canvas and renders 
 
 The side navigation lists the canvases of the open section. The top bar sets the resolution, language, and theme for every frame.
 
+The bottom toolbar switches between two tools:
+
+| Tool     | Key | What it does                                                                                                           |
+| -------- | --- | ---------------------------------------------------------------------------------------------------------------------- |
+| Select   | V   | Clicks pick frames and components, and frames can be dragged. The designs themselves do not react                      |
+| Interact | I   | Clicks, typing, and scrolling reach the designs. A screen on a canvas has no state, so only prototypes respond in full |
+
+UI Kit and Design start with Select, and prototypes with Interact. A prototype keeps its state when you switch, so you can bring it to the right moment and then pick a component. A maximized prototype is always interactive.
+
 In a prototype, the button next to the title of a web or desktop app maximizes it to the browser window, at real size and without the canvas. The app keeps its state, and follows the window as you resize it. Press Esc to go back.
 
 ## Structure
@@ -101,12 +110,12 @@ export const project = defineProject({
 
 1. In an empty section, choose **Copy prompt for agent**, paste it into your agent, and finish the sentence.
 2. To change a design, click its frame and choose **Copy reference for agent**. It copies the file path, state, platform, resolution, theme, language, and canvas.
-   To change one component, click it inside the selected frame, or double-click it at any time. The panel shows its file, its place in the screen, and its text and simple props, and the same button copies a reference to that component. The names above the details select the components around it.
+   To change one component, click the component itself. The panel shows its file, its place in the screen, and its text and simple props, and the same button copies a reference to that component. The names above the details select the components around it, and a click on the frame's title selects the frame.
 3. The canvas updates when the agent saves the file.
 
 Every canvas has its own address: `/ui-kit/<id>`, `/design/<id>`, or `/prototype/<id>`. Resolution, language, and theme are saved in the browser under the `localStorage` key `uiux-studio:<project name>`.
 
-The studio knows where a component comes from because `scripts/tag-components.ts` adds the file path to every component declared at the top level of a `.tsx` file in `src/project`. Prototypes stay fully clickable, so components are selected on the canvases of UI Kit and Design.
+The studio knows where a component comes from because `scripts/tag-components.ts` adds the file path to every component declared at the top level of a `.tsx` file in `src/project`.
 
 The studio has no chat box of its own. The agent runs in your editor or terminal.
 

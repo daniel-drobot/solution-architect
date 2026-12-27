@@ -1,15 +1,24 @@
 import { Maximize2 } from 'lucide-react'
 import { useMemo } from 'react'
 import type { PreviewEnvironment } from '../sdk/preview'
+import { ComponentOutlines } from '../selection/ComponentOutlines'
+import { useComponentSelection } from '../selection/ComponentSelection'
+import { useComponentPicker } from '../selection/useComponentPicker'
 import { IconButton } from '../ui/IconButton'
 import { BROWSER_BAR_HEIGHT, BrowserBar } from './BrowserBar'
-import { DeviceApp, type DeviceAppProps } from './DeviceApp'
+import { DeviceApp, type DeviceProps } from './DeviceApp'
 import { FrameHeader } from './FrameHeader'
 import { useMaximize } from './useMaximize'
 import { useWindowSize } from './useWindowSize'
 
-export function WindowDevice({ device, environment }: DeviceAppProps) {
+export function WindowDevice({ device, environment }: DeviceProps) {
   const { slot, dialogProps, maximized, maximize, restore } = useMaximize()
+  const { selecting } = useComponentSelection()
+  const picking = selecting && !maximized
+  const { current, candidate, handlers } = useComponentPicker({
+    nodeId: device.id,
+    active: picking,
+  })
   const windowSize = useWindowSize()
   const { width, height } = environment.resolution
 
@@ -28,6 +37,7 @@ export function WindowDevice({ device, environment }: DeviceAppProps) {
 
   return (
     <article
+      {...handlers}
       ref={slot}
       data-frame
       className="group/frame relative"
@@ -46,7 +56,7 @@ export function WindowDevice({ device, environment }: DeviceAppProps) {
       <dialog
         {...dialogProps}
         aria-label={device.title}
-        className="nodrag nopan nowheel pointer-events-auto static block size-full origin-top-left cursor-default overflow-hidden rounded-xl bg-studio-panel text-studio-ink shadow-studio-device open:fixed open:inset-0 open:max-h-none open:max-w-none open:rounded-none open:shadow-none"
+        className={`${picking ? '' : 'nodrag nopan nowheel'} pointer-events-auto static isolate block size-full origin-top-left cursor-default overflow-hidden rounded-xl bg-studio-panel text-studio-ink shadow-studio-device open:fixed open:inset-0 open:max-h-none open:max-w-none open:rounded-none open:shadow-none`}
       >
         <BrowserBar
           title={device.title}
@@ -54,8 +64,9 @@ export function WindowDevice({ device, environment }: DeviceAppProps) {
           maximized={maximized}
           onRestore={() => void restore()}
         />
-        <DeviceApp device={device} environment={shown} />
+        <DeviceApp device={device} environment={shown} inert={picking} />
       </dialog>
+      <ComponentOutlines current={current} candidate={candidate} />
     </article>
   )
 }

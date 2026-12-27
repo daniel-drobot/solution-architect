@@ -1,36 +1,31 @@
-import { useRef, useState, type MouseEvent } from 'react'
-import { componentsAt, elementAt, type ComponentInstance } from './componentTree'
+import { useState, type MouseEvent } from 'react'
+import { componentsAt, elementAt } from './componentTree'
 import { useComponentSelection } from './ComponentSelection'
 
 export interface ComponentPickerOptions {
   nodeId: string
-  selected: boolean
+  active: boolean
   screenPath?: string
 }
 
-export function useComponentPicker({ nodeId, selected, screenPath }: ComponentPickerOptions) {
+export function useComponentPicker({ nodeId, active, screenPath }: ComponentPickerOptions) {
   const { picked, pick } = useComponentSelection()
   const [hovered, setHovered] = useState<Element>()
-  const selectedOnPress = useRef(false)
 
   const resolve = (element: Element | undefined) =>
-    element?.isConnected ? componentsAt(element, screenPath) : []
+    active && element?.isConnected ? componentsAt(element, screenPath) : []
 
-  const current: ComponentInstance | undefined =
-    selected && picked?.nodeId === nodeId ? resolve(picked.element)[picked.depth] : undefined
-  const candidate = selected ? resolve(hovered).at(-1) : undefined
+  const current = picked?.nodeId === nodeId ? resolve(picked.element)[picked.depth] : undefined
+  const candidate = resolve(hovered).at(-1)
 
   const handlers = {
-    onPointerDownCapture: () => {
-      selectedOnPress.current = selected
-    },
     onPointerMove: (event: MouseEvent<HTMLElement>) => {
-      if (!selected || event.buttons !== 0) return
+      if (!active || event.buttons !== 0) return
       setHovered(elementAt(event.currentTarget, event.clientX, event.clientY))
     },
     onPointerLeave: () => setHovered(undefined),
     onClick: (event: MouseEvent<HTMLElement>) => {
-      if (!selectedOnPress.current) return
+      if (!active) return
       const element = elementAt(event.currentTarget, event.clientX, event.clientY)
       const depth = resolve(element).length - 1
       pick(element && depth >= 0 ? { nodeId, element, depth } : undefined)

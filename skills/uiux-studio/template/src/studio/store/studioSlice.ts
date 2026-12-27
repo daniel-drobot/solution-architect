@@ -7,6 +7,9 @@ export interface Point {
   y: number
 }
 
+export type CanvasKind = 'canvas' | 'prototype'
+export type CanvasTool = 'select' | 'interact'
+
 export interface StudioState {
   theme: ThemeId
   localeId: string
@@ -14,6 +17,7 @@ export interface StudioState {
   resolutionIds: Record<string, string>
   positions: Record<string, Record<string, Point>>
   sidebarOpen: boolean
+  tools: Record<CanvasKind, CanvasTool>
 }
 
 export const initialStudioState: StudioState = {
@@ -23,6 +27,7 @@ export const initialStudioState: StudioState = {
   resolutionIds: {},
   positions: {},
   sidebarOpen: true,
+  tools: { canvas: 'select', prototype: 'interact' },
 }
 
 export const studioSlice = createSlice({
@@ -53,6 +58,9 @@ export const studioSlice = createSlice({
     },
     layoutReset(state, { payload }: PayloadAction<string>) {
       delete state.positions[payload]
+    },
+    toolSelected(state, { payload }: PayloadAction<{ kind: CanvasKind; tool: CanvasTool }>) {
+      state.tools[payload.kind] = payload.tool
     },
     sidebarToggled(state) {
       state.sidebarOpen = !state.sidebarOpen

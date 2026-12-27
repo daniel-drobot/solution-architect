@@ -12,6 +12,7 @@ import {
   type OnNodesChange,
 } from '@xyflow/react'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useComponentSelection } from '../selection/ComponentSelection'
 import { useStudio } from '../store/store'
 import { CanvasControls } from './CanvasControls'
 import { DeviceFrame } from './DeviceFrame'
@@ -51,6 +52,7 @@ function Stage({
   children,
 }: CanvasStageProps) {
   const theme = useStudio((state) => state.theme)
+  const { selecting, pick } = useComponentSelection()
   const zoom = useViewportStore((state) => state.transform[2])
   const initialized = useNodesInitialized()
   const { fitView } = useReactFlow()
@@ -86,6 +88,9 @@ function Stage({
         maxZoom={4}
         panOnScroll
         zoomOnDoubleClick={false}
+        nodesDraggable={selecting}
+        elementsSelectable={selecting}
+        onPaneClick={() => pick(undefined)}
         nodesConnectable={false}
         edgesFocusable={false}
         deleteKeyCode={null}
