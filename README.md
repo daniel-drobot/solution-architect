@@ -86,6 +86,6 @@ cargo install --locked cargo-zigbuild
 
 Report bugs and propose changes in [GitHub Issues](https://github.com/daniel-drobot/solution-architect/issues).
 
-## License
+## Licence
 
-This project is proprietary. All rights reserved. You may not use, copy, modify, or distribute it without written permission from the copyright holder.
+Solution Architect has a custom licence. It is free for open source projects. Commercial projects need the author's written permission. See [`LICENCE.md`](LICENCE.md) for the full terms.
