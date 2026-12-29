@@ -1,0 +1,25 @@
+{
+  "name": "solution-architect",
+  "description": "Solution architecture skills for Claude",
+  "owner": {
+    "name": "daniel-drobot",
+    "url": "https://github.com/daniel-drobot"
+  },
+  "plugins": [
+    {
+      "name": "solution-architect",
+      "source": "./",
+      "description": "Solution architecture skills that turn project knowledge into requirements, C4 architecture, ADR, and infrastructure documentation with rendered diagrams, and into UI designs and prototypes.",
+      "category": "development",
+      "tags": ["architecture", "documentation", "diagrams", "design"],
+      "skills": [
+        "./skills/requirements-docs-writer",
+        "./skills/architecture-docs-writer",
+        "./skills/adr-docs-writer",
+        "./skills/infrastructure-docs-writer",
+        "./skills/docs-renderer",
+        "./skills/uiux-studio"
+      ]
+    }
+  ]
+}

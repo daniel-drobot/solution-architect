@@ -1,0 +1,49 @@
+{
+  "name": "solution-architect",
+  "version": "0.1.0",
+  "description": "Solution architecture skills that turn project knowledge into requirements, C4 architecture, ADR, and infrastructure documentation with rendered diagrams, and into UI designs and prototypes.",
+  "author": {
+    "name": "daniel-drobot",
+    "url": "https://github.com/daniel-drobot"
+  },
+  "homepage": "https://github.com/daniel-drobot/solution-architect",
+  "repository": "https://github.com/daniel-drobot/solution-architect",
+  "license": "LicenseRef-Solution-Architect",
+  "keywords": [
+    "solution-architecture",
+    "software-architecture",
+    "c4-model",
+    "adr",
+    "requirements",
+    "infrastructure",
+    "diagrams",
+    "documentation",
+    "ui-design",
+    "prototyping"
+  ],
+  "skills": [
+    "./skills/requirements-docs-writer",
+    "./skills/architecture-docs-writer",
+    "./skills/adr-docs-writer",
+    "./skills/infrastructure-docs-writer",
+    "./skills/docs-renderer",
+    "./skills/uiux-studio"
+  ],
+  "interface": {
+    "displayName": "Solution Architect",
+    "shortDescription": "Architecture docs and diagrams",
+    "longDescription": "Write and maintain software requirements, C4 architecture documentation, Architecture Decision Records, and infrastructure documentation. Render diagrams, slide decks, and PDFs from HTML and Markdown, and design UI kits, screens, and clickable prototypes. Rendering needs a Chromium-based browser, and prototypes need Node.js 22.18 or newer. Free for open source projects; commercial use needs the author's written permission.",
+    "developerName": "daniel-drobot",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://github.com/daniel-drobot/solution-architect",
+    "defaultPrompt": [
+      "Document this system's architecture with the C4 model.",
+      "Turn these notes into software requirements.",
+      "Record this technology decision as an ADR."
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

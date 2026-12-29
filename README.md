@@ -12,6 +12,44 @@
 
 </div>
 
+## Installation
+
+The repository is a plugin marketplace for both Claude and ChatGPT. Every available skill comes with one plugin, `solution-architect`.
+
+### Claude Code
+
+```bash
+claude plugin marketplace add daniel-drobot/solution-architect
+```
+
+```bash
+claude plugin install solution-architect@solution-architect
+```
+
+Inside a session, use `/plugin marketplace add` and `/plugin install` with the same arguments, then run `/reload-plugins`.
+
+### ChatGPT and Codex
+
+```bash
+codex plugin marketplace add daniel-drobot/solution-architect
+```
+
+```bash
+codex plugin add solution-architect@solution-architect
+```
+
+Start a new session to use the skills. The ChatGPT desktop app also lists plugins from the marketplaces you add; restart it after adding one.
+
+### Update
+
+```bash
+claude plugin marketplace update solution-architect && claude plugin update solution-architect@solution-architect
+```
+
+```bash
+codex plugin marketplace upgrade solution-architect && codex plugin add solution-architect@solution-architect
+```
+
 ## Skills
 
 | Skill                                                                      | What it produces                                                                     | Status    |
@@ -47,6 +85,10 @@ For designs, with `uiux-studio`: [Node.js](https://nodejs.org) 22.18 or newer.
 
 ```text
 .
+├── .agents/plugins/     ChatGPT and Codex marketplace
+├── .claude-plugin/      Claude marketplace and plugin manifest
+├── .codex-plugin/       ChatGPT and Codex plugin manifest
+├── assets/              Plugin icon
 ├── projects/
 │   ├── docs_renderer/   Rendering CLI
 │   └── xtask/           Workspace automation
@@ -75,6 +117,20 @@ brew install zig
 
 ```bash
 cargo install --locked cargo-zigbuild
+```
+
+### Release the plugin
+
+1. Set the same new version in [`Cargo.toml`](Cargo.toml), [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), and [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json), and in the badge above. Installed plugins update only when the version changes.
+2. When a skill becomes available, add its path to `skills` in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) and [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json).
+3. Check the marketplace, then the plugin and its skills:
+
+```bash
+claude plugin validate . --strict
+```
+
+```bash
+claude plugin validate .claude-plugin/plugin.json
 ```
 
 ## Contributing

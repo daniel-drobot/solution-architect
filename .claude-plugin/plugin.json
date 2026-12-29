@@ -1,0 +1,25 @@
+{
+  "name": "solution-architect",
+  "displayName": "Solution Architect",
+  "version": "0.1.0",
+  "description": "Solution architecture skills that turn project knowledge into requirements, C4 architecture, ADR, and infrastructure documentation with rendered diagrams, and into UI designs and prototypes.",
+  "author": {
+    "name": "daniel-drobot",
+    "url": "https://github.com/daniel-drobot"
+  },
+  "homepage": "https://github.com/daniel-drobot/solution-architect",
+  "repository": "https://github.com/daniel-drobot/solution-architect",
+  "license": "LicenseRef-Solution-Architect",
+  "keywords": [
+    "solution-architecture",
+    "software-architecture",
+    "c4-model",
+    "adr",
+    "requirements",
+    "infrastructure",
+    "diagrams",
+    "documentation",
+    "ui-design",
+    "prototyping"
+  ]
+}
