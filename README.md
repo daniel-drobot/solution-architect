@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/icon.svg" alt="Solution Architect icon" width="128" height="128">
+
 # Solution Architect
 
 **Agent skills that turn project knowledge into requirements, architecture, and infrastructure documentation with rendered diagrams, and into UI designs and prototypes.**

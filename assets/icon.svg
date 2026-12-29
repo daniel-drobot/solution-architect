@@ -1,7 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#5e5379"/>
-  <path d="M256 196v60M144 316v-60h224v60" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round"/>
-  <rect x="184" y="100" width="144" height="96" rx="20" fill="#ffffff"/>
-  <rect x="80" y="316" width="128" height="96" rx="20" fill="#FFFFFF"/>
-  <rect x="304" y="316" width="128" height="96" rx="20" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Solution Architect">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#12262b"/>
+      <stop offset="1" stop-color="#070e11"/>
+    </linearGradient>
+    <radialGradient id="ambient" gradientUnits="userSpaceOnUse" cx="296" cy="224" r="300">
+      <stop stop-color="#2b8c90" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#2b8c90" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#2b8c90" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="329" cy="172" r="170">
+      <stop stop-color="#85cfd0" stop-opacity="0.2"/>
+      <stop offset=".25" stop-color="#85cfd0" stop-opacity="0.12"/>
+      <stop offset=".5" stop-color="#85cfd0" stop-opacity="0.05"/>
+      <stop offset=".75" stop-color="#85cfd0" stop-opacity="0.01"/>
+      <stop offset="1" stop-color="#85cfd0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="upper" gradientUnits="userSpaceOnUse" x1="131" y1="0" x2="251" y2="0">
+      <stop stop-color="#3f8f94"/>
+      <stop offset="1" stop-color="#85cfd0"/>
+    </linearGradient>
+    <linearGradient id="span" gradientUnits="userSpaceOnUse" x1="131" y1="0" x2="371" y2="0">
+      <stop stop-color="#d6efed"/>
+      <stop offset="1" stop-color="#85cfd0"/>
+    </linearGradient>
+    <linearGradient id="return" gradientUnits="userSpaceOnUse" x1="251" y1="0" x2="371" y2="0">
+      <stop stop-color="#25707a"/>
+      <stop offset="1" stop-color="#184b55"/>
+    </linearGradient>
+    <linearGradient id="lower" gradientUnits="userSpaceOnUse" x1="131" y1="0" x2="251" y2="0">
+      <stop stop-color="#a9dddb"/>
+      <stop offset="1" stop-color="#5aabae"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#base)"/>
+  <rect width="512" height="512" rx="112" fill="url(#ambient)"/>
+  <circle cx="329" cy="172" r="170" fill="url(#halo)"/>
+  <path d="M131 153 251 84v68l-120 69Z" fill="url(#upper)"/>
+  <path d="M251 360 371 291v68l-120 69Z" fill="url(#return)"/>
+  <path d="M131 291 251 360v68l-120-69Z" fill="url(#lower)"/>
+  <path d="M131 153 371 291v68L131 221Z" fill="url(#span)"/>
+  <path d="M329 106C336 143 358 165 395 172C358 179 336 201 329 238C322 201 300 179 263 172C300 165 322 143 329 106Z" fill="#d6efed"/>
 </svg>

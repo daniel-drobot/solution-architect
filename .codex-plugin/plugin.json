@@ -42,7 +42,7 @@
       "Turn these notes into software requirements.",
       "Record this technology decision as an ADR."
     ],
-    "brandColor": "#2563EB",
+    "brandColor": "#25707A",
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.svg"
   }
