@@ -1,6 +1,6 @@
 ---
 name: uiux-studio
-description: Use when designing, prototyping, or changing the UI of a product, such as creating a design system, design tokens, a UI kit, screens, user flows, or a clickable prototype for web, mobile, or desktop, when setting up or editing a UIUX Studio project (React Flow canvas, `src/project`, `*.canvas.ts`, `*.stories.tsx`), or when the user pastes a frame reference such as "src/project/….tsx: … (screen), state: …".
+description: 'Use when designing, prototyping, or changing the UI of a product, such as creating a design system, design tokens, a UI kit, screens, user flows, or a clickable prototype for web, mobile, or desktop, when setting up or editing a UIUX Studio project (React Flow canvas, `src/project`, `*.canvas.ts`, `*.stories.tsx`), or when the user pastes a frame reference such as "src/project/….tsx: … (screen), state: …".'
 ---
 
 # UIUX Studio
